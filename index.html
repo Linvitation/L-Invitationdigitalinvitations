@@ -11,7 +11,7 @@
     <!-- Google Fonts: Cormorant Garamond, Noto Serif Armenian, Noto Sans Armenian -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Armenian:wght@300;400;500;600&family=Noto+Serif+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Armenian:wght@300;400;500;600;700&family=Noto+Serif+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind Custom Palette & Typography Configuration -->
     <script>
@@ -21,24 +21,24 @@
                     colors: {
                         cream: {
                             light: '#FAF7F2',
-                            base: '#F6F1EA',
+                            base: '#F5EFE6',
                             warm: '#EAE0D2',
                             silk: '#DFD2C0'
                         },
                         espresso: {
                             light: '#7A5642',
                             base: '#5C3D2E',
-                            deep: '#3B2820',
-                            darkest: '#241610'
+                            deep: '#3B261D',
+                            darkest: '#2B1A13'
                         },
                         bordeaux: {
-                            light: '#7E2434',
+                            light: '#7E2433',
                             base: '#5B1924',
-                            deep: '#411018'
+                            deep: '#411019'
                         },
                         gold: {
-                            light: '#D9BE8F',
-                            base: '#B89355',
+                            light: '#DFC597',
+                            base: '#B8925A',
                             deep: '#8E6D37'
                         }
                     },
@@ -53,25 +53,177 @@
     </script>
 
     <style>
-        /* Subtle Luxury Cotton Paper Grain Texture */
+        /* Subtle Cotton Paper Texture */
         .paper-texture {
-            background-image: radial-gradient(rgba(59, 40, 32, 0.04) 1px, transparent 0),
-                              radial-gradient(rgba(91, 25, 36, 0.03) 1px, transparent 0);
-            background-size: 26px 26px;
-            background-position: 0 0, 13px 13px;
+            background-image: radial-gradient(rgba(59, 38, 29, 0.035) 1px, transparent 0),
+                              radial-gradient(rgba(91, 25, 36, 0.025) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
         }
 
         /* Editorial Gold Foil Text Gradient */
         .gold-foil-text {
-            background: linear-gradient(135deg, #E2C99B 0%, #B89355 45%, #F6E6C8 70%, #9E7840 100%);
+            background: linear-gradient(135deg, #E5CC9E 0%, #B8925A 45%, #F6E7CA 70%, #9E7840 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Scroll Reveal Utility */
+        /* Hide Scrollbar for Horizontal Filter Strip */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ===================================================================== */
+        /* MOTION & LUXURY ANIMATIONS                                            */
+        /* ===================================================================== */
+
+        /* 1. Infinite Smooth Marquee Keyframes */
+        @keyframes marquee-left {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marquee-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        .animate-marquee-left {
+            display: flex;
+            width: max-content;
+            animation: marquee-left 34s linear infinite;
+        }
+        .animate-marquee-right {
+            display: flex;
+            width: max-content;
+            animation: marquee-right 38s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee-left,
+        .marquee-wrapper:hover .animate-marquee-right {
+            animation-play-state: paused;
+        }
+
+        /* 2. Slow Ken Burns Hero Zoom/Pan */
+        @keyframes ken-burns {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.06) translate(-1%, -0.8%); }
+            100% { transform: scale(1) translate(0, 0); }
+        }
+        .animate-ken-burns {
+            animation: ken-burns 22s ease-in-out infinite;
+        }
+
+        /* 3. Floating Golden Dust Particles & Botanical Sway */
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.35; }
+            50% { transform: translateY(-18px) translateX(8px); opacity: 0.9; }
+        }
+        @keyframes botanical-sway {
+            0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+            50% { transform: rotate(2.5deg) translateY(-4px); }
+        }
+        .animate-float-slow {
+            animation: float-particle 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float-particle 8s ease-in-out 2s infinite;
+        }
+        .animate-botanical {
+            animation: botanical-sway 7s ease-in-out infinite;
+        }
+
+        /* 4. Periodic Diagonal Silk-Shimmer Sweep (CTA & Cards) */
+        @keyframes silk-shimmer {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            35%, 100% { transform: translateX(240%) skewX(-22deg); }
+        }
+        .shimmer-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 248, 232, 0.35), transparent);
+            animation: silk-shimmer 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .card-shimmer-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(250, 247, 242, 0.28), transparent);
+            transform: translateX(-160%) skewX(-22deg);
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            z-index: 15;
+        }
+        .template-card:hover .card-shimmer-layer {
+            transform: translateX(250%) skewX(-22deg);
+        }
+
+        /* 5. Header Logo Idle Shimmer & Underline Sweep */
+        @keyframes logo-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 146, 90, 0.35); }
+            50% { box-shadow: 0 0 14px 2px rgba(184, 146, 90, 0.45); }
+        }
+        .animate-logo-pulse {
+            animation: logo-glow 4s ease-in-out infinite;
+        }
+        .nav-link-gold {
+            position: relative;
+        }
+        .nav-link-gold::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 50%;
+            width: 0;
+            height: 1.5px;
+            background-color: #B8925A;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+        .nav-link-gold:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* 6. Slowly Rotating Circular Bespoke Seal */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-seal {
+            animation: spin-slow 24s linear infinite;
+        }
+
+        /* 7. Step Badge Soft Pulse & Connecting Line Flow */
+        @keyframes badge-ring {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(184, 146, 90, 0.45); }
+            50% { box-shadow: 0 0 0 7px rgba(184, 146, 90, 0); }
+        }
+        .animate-step-badge {
+            animation: badge-ring 3s ease-in-out infinite;
+        }
+
+        @keyframes line-shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .animated-gold-line {
+            background: linear-gradient(90deg, rgba(184,146,90,0.2), #B8925A, #DFC597, #B8925A, rgba(184,146,90,0.2));
+            background-size: 200% 100%;
+            animation: line-shimmer 4s linear infinite;
+        }
+
+        /* 8. Scroll Reveal & Staggered Card Entrance */
         .reveal-section {
             opacity: 0;
-            transform: translateY(24px);
+            transform: translateY(20px);
             transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal-section.is-visible {
@@ -79,458 +231,543 @@
             transform: translateY(0);
         }
 
-        /* Scaled Live First-Frame Preview inside Cards */
+        .stagger-card {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .stagger-card.card-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes hero-arch-rise {
+            0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-hero-arch {
+            animation: hero-arch-rise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Responsive Scaled Live First-Frame Preview inside Cards */
         .live-card-frame {
             width: 375px;
             height: 667px;
-            transform: scale(0.68);
+            transform: scale(0.42);
             transform-origin: top left;
             pointer-events: none;
             border: 0;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .template-card:hover .live-card-frame {
+            transform: scale(0.445);
+        }
+        @media (min-width: 640px) {
+            .live-card-frame {
+                transform: scale(0.58);
+            }
+            .template-card:hover .live-card-frame {
+                transform: scale(0.61);
+            }
+        }
+        @media (min-width: 1024px) {
+            .live-card-frame {
+                transform: scale(0.66);
+            }
+            .template-card:hover .live-card-frame {
+                transform: scale(0.695);
+            }
         }
 
         /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: #F6F1EA; }
-        ::-webkit-scrollbar-thumb { background: #B89355; border-radius: 999px; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F5EFE6; }
+        ::-webkit-scrollbar-thumb { background: #B8925A; border-radius: 999px; }
     </style>
 </head>
 <body class="bg-cream-base text-espresso-deep font-sansHy paper-texture antialiased selection:bg-bordeaux-base selection:text-cream-light overflow-x-hidden">
 
     <!-- ========================================================================= -->
-    <!-- 1. ANNOUNCEMENT BAR WITH MOODBOARD TEXTURE                                -->
+    <!-- 1. TOP ANNOUNCEMENT BAR (ANIMATED INFINITE MARQUEE TICKER)                -->
     <!-- ========================================================================= -->
-    <div class="relative overflow-hidden bg-espresso-darkest text-cream-light border-b border-gold-base/30">
+    <div class="relative overflow-hidden bg-espresso-darkest text-cream-light border-b border-gold-base/35 marquee-wrapper">
         <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/L_Invitation__Elegant_Wedding_Stationery_Moodboard.png?v=1796281233"
              alt=""
              aria-hidden="true"
              class="absolute inset-0 w-full h-full object-cover object-center opacity-25 mix-blend-luminosity pointer-events-none">
-        <div class="absolute inset-0 bg-gradient-to-r from-espresso-darkest/90 via-bordeaux-deep/80 to-espresso-darkest/90 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-espresso-darkest/90 via-bordeaux-deep/88 to-espresso-darkest/90 pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-center text-center gap-3 text-[11px] sm:text-xs tracking-[0.18em] uppercase text-cream-warm">
-            <span class="text-gold-light">✦</span>
-            <span>Թվային հրավիրատոմսերի ստուդիա • Պատրաստում 24 ժամում</span>
-            <span class="text-gold-light hidden sm:inline">✦</span>
+        <div class="relative z-10 py-2 overflow-hidden">
+            <div class="animate-marquee-left items-center text-[10px] sm:text-xs tracking-[0.14em] text-cream-warm whitespace-nowrap">
+                <!-- Track A -->
+                <div class="flex items-center">
+                    <span class="mx-3">Անհատական թվային հրավիրատոմսեր</span>
+                    <span class="text-gold-light">✦</span>
+                    <span class="mx-3">Նրբագեղ անիմացիաներ և երաժշտություն</span>
+                    <span class="text-gold-light">✦</span>
+                    <span class="mx-3">Հյուրերի հարմարավետ RSVP հաստատում</span>
+                    <span class="text-gold-light">✦</span>
+                    <span class="mx-3">Պատրաստ է 1–3 աշխատանքային օրում</span>
+                    <span class="text-gold-light">✦</span>
+                </div>
+                <!-- Track B (Seamless Duplicate) -->
+                <div class="flex items-center" aria-hidden="true">
+                    <span class="mx-3">Անհատական թվային հրավիրատոմսեր</span>
+                    <span class="text-gold-light">✦</span>
+                    <span class="mx-3">Նրբագեղ անիմացիաներ և երաժշտություն</span>
+                    <span class="text-gold-light">✦</span>
+                    <span class="mx-3">Հյուրերի հարմարավետ RSVP հաստատում</span>
+                    <span class="text-gold-light">✦</span>
+                    <span class="mx-3">Պատրաստ է 1–3 աշխատանքային օրում</span>
+                    <span class="text-gold-light">✦</span>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- 2. EDITORIAL HEADER WITH CUSTOM L'I SVG LOGO & BURGUNDY MENU              -->
+    <!-- 2. STICKY GLASS HEADER (CUSTOM L'I LOGO & BURGUNDY MENU)                  -->
     <!-- ========================================================================= -->
     <header class="sticky top-0 z-40 bg-cream-base/95 backdrop-blur-md border-b border-espresso-deep/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-8 py-2.5 sm:h-20 flex flex-col md:flex-row items-center justify-between gap-2">
             
-            <!-- Brand Custom SVG Logo & Wordmark -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-full bg-bordeaux-base border border-gold-base/70 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="L’Invitation Logo">
-                        <circle cx="32" cy="32" r="28" stroke="#D9BE8F" stroke-width="1.2" stroke-dasharray="2 2"/>
-                        <path d="M18 44C14 38 14 27 19 20" stroke="#D9BE8F" stroke-width="1.1" stroke-linecap="round"/>
-                        <path d="M46 20C50 26 50 37 45 44" stroke="#D9BE8F" stroke-width="1.1" stroke-linecap="round"/>
-                        <text x="32" y="38" text-anchor="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="23" letter-spacing="0.5">L’I</text>
-                    </svg>
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-serifDisplay text-xl sm:text-2xl tracking-[0.2em] uppercase font-semibold text-espresso-deep leading-none">
-                        L’Invitation
-                    </span>
-                    <span class="text-[9px] uppercase tracking-[0.28em] text-espresso-light mt-1">
-                        Digital Stationery Atelier
-                    </span>
-                </div>
-            </a>
+            <!-- Brand Custom Small Luxury SVG Logo & Wordmark -->
+            <div class="w-full md:w-auto flex items-center justify-between">
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-bordeaux-base border border-gold-base/80 flex items-center justify-center animate-logo-pulse group-hover:scale-105 transition-transform shrink-0">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="L’Invitation Logo">
+                            <circle cx="32" cy="32" r="28" stroke="#DFC597" stroke-width="1.2" stroke-dasharray="2 2"/>
+                            <circle cx="32" cy="32" r="24" stroke="#B8925A" stroke-width="0.7" opacity="0.65"/>
+                            <path d="M17 43C13.5 37 13.5 27 18.5 20" stroke="#DFC597" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M15 34L12 31M15 28L12.5 25M17 39L14.5 37" stroke="#DFC597" stroke-width="0.9" stroke-linecap="round"/>
+                            <path d="M47 21C50.5 27 50.5 37 45.5 44" stroke="#DFC597" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M49 30L52 33M49 36L51.5 39M47 25L49.5 27" stroke="#DFC597" stroke-width="0.9" stroke-linecap="round"/>
+                            <text x="32" y="38" text-anchor="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="22" letter-spacing="0.5">L’I</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serifDisplay text-lg sm:text-2xl tracking-[0.18em] uppercase font-semibold text-espresso-deep leading-none">
+                            L’Invitation
+                        </span>
+                        <span class="text-[8px] sm:text-[9px] uppercase tracking-[0.24em] text-espresso-light mt-0.5">
+                            Digital Stationery
+                        </span>
+                    </div>
+                </a>
 
-            <!-- Desktop Navigation Links (Burgundy Text) -->
-            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] font-semibold text-bordeaux-base">
-                <a href="#collection" class="hover:text-espresso-deep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-bordeaux-base hover:after:w-full after:transition-all">
+                <!-- Mobile Quick Action Pill -->
+                <a href="#bespoke" class="md:hidden px-3.5 py-1.5 rounded-full bg-bordeaux-base text-cream-light text-[10px] font-medium tracking-wider shadow-sm shimmer-btn">
+                    Պատվիրել ✦
+                </a>
+            </div>
+
+            <!-- Single-Row Deep Burgundy Navigation Links (#5B1924) with Gold Underline Hover -->
+            <nav aria-label="Հիմնական նավիգացիա"
+                 class="w-full md:w-auto flex items-center justify-between md:justify-end gap-2 sm:gap-7 pt-1.5 md:pt-0 border-t md:border-t-0 border-espresso-deep/10 text-[10px] sm:text-xs uppercase tracking-[0.07em] sm:tracking-[0.15em] font-semibold text-[#5B1924] whitespace-nowrap">
+                <a href="#collection" class="nav-link-gold hover:text-espresso-deep transition-colors py-1">
                     Հավաքածու
                 </a>
-                <a href="#how-it-works" class="hover:text-espresso-deep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-bordeaux-base hover:after:w-full after:transition-all">
+                <a href="#how-it-works" class="nav-link-gold hover:text-espresso-deep transition-colors py-1">
                     Ինչպես պատվիրել
                 </a>
-                <a href="#bespoke" class="hover:text-espresso-deep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-bordeaux-base hover:after:w-full after:transition-all">
+                <a href="#bespoke" class="nav-link-gold hover:text-espresso-deep transition-colors py-1">
                     Անհատական
                 </a>
-                <a href="#about" class="hover:text-espresso-deep transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-bordeaux-base hover:after:w-full after:transition-all">
+                <a href="#about" class="nav-link-gold hover:text-espresso-deep transition-colors py-1">
                     Մեր մասին
-                </a>
-            </nav>
-
-            <!-- Right CTA & Mobile Menu Toggle -->
-            <div class="flex items-center gap-3">
-                <a href="#about" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wider shadow-sm transition">
-                    <span>Մեր մասին</span>
-                    <span class="text-gold-light">✦</span>
-                </a>
-                <button type="button" onclick="toggleMobileMenu()" aria-label="Մենյու"
-                        class="md:hidden w-11 h-11 rounded-full border border-bordeaux-base/25 bg-cream-light flex items-center justify-center text-bordeaux-base hover:bg-cream-warm transition">
-                    <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M7 17h13"/>
-                    </svg>
-                    <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Slide-Down Menu (Burgundy Text) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cream-light border-b border-espresso-deep/15 px-6 py-6 space-y-3">
-            <nav class="flex flex-col space-y-2.5 text-sm font-semibold text-bordeaux-base">
-                <a href="#collection" onclick="toggleMobileMenu()" class="py-2.5 border-b border-espresso-deep/10 flex justify-between items-center">
-                    <span>Հավաքածու</span>
-                    <span class="text-xs text-gold-deep">01</span>
-                </a>
-                <a href="#how-it-works" onclick="toggleMobileMenu()" class="py-2.5 border-b border-espresso-deep/10 flex justify-between items-center">
-                    <span>Ինչպես պատվիրել</span>
-                    <span class="text-xs text-gold-deep">02</span>
-                </a>
-                <a href="#bespoke" onclick="toggleMobileMenu()" class="py-2.5 border-b border-espresso-deep/10 flex justify-between items-center">
-                    <span>Անհատական դիզայն</span>
-                    <span class="text-xs text-gold-deep">03</span>
-                </a>
-                <a href="#about" onclick="toggleMobileMenu()" class="py-2.5 flex justify-between items-center">
-                    <span>Մեր մասին</span>
-                    <span class="text-xs text-gold-deep">04</span>
                 </a>
             </nav>
         </div>
     </header>
 
     <!-- ========================================================================= -->
-    <!-- 3. FULL-BLEED MOODBOARD IMAGE BANNER                                      -->
+    <!-- 3. FULL-BLEED IMAGE BANNER (HERO) WITH KEN BURNS & ARCHED CARD            -->
     <!-- ========================================================================= -->
-    <section class="relative w-full min-h-[540px] sm:min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden bg-espresso-darkest">
-        <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/L_Invitation__Elegant_Wedding_Stationery_Moodboard.png?v=1796281233"
-             alt="L’Invitation Luxury Stationery Moodboard Banner"
+    <section class="relative w-full min-h-[420px] sm:min-h-[540px] lg:min-h-[620px] flex items-center justify-center overflow-hidden bg-espresso-darkest py-10 sm:py-16 px-4">
+        
+        <!-- Ken Burns Slowly Zooming Moodboard Background -->
+        <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/L_Invitation__Elegant_Wedding_Stationery_Moodboard_7829929a-4098-43fa-9b89-8b307024598d.png?v=1796285645"
+             alt="L’Invitation Stationery Moodboard"
              onerror="this.style.display='none';"
-             class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02]">
+             class="absolute inset-0 w-full h-full object-cover object-center animate-ken-burns">
 
-        <div class="absolute inset-0 bg-gradient-to-r from-espresso-darkest/90 via-espresso-darkest/65 to-bordeaux-deep/55"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/80 via-transparent to-espresso-darkest/35"></div>
-        <div class="hidden sm:block absolute inset-5 rounded-[32px] border border-gold-light/25 pointer-events-none"></div>
+        <!-- Warm Burgundy & Dark Chocolate Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-espresso-darkest/75 via-bordeaux-deep/55 to-espresso-darkest/85"></div>
 
-        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 py-16 w-full">
-            <div class="max-w-2xl space-y-6">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-espresso-darkest/65 backdrop-blur-md border border-gold-light/40">
-                    <span class="w-2 h-2 rounded-full bg-gold-light"></span>
-                    <span class="text-[11px] uppercase tracking-[0.24em] text-cream-light font-medium">
-                        L’Invitation • Հայաստան
-                    </span>
-                </div>
+        <!-- Floating Golden Dust Particles -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-light/80 blur-[0.5px] absolute top-[18%] left-[14%] animate-float-slow"></span>
+            <span class="w-2 h-2 rounded-full bg-gold-base/70 blur-[1px] absolute top-[28%] right-[18%] animate-float-delayed"></span>
+            <span class="w-1 h-1 rounded-full bg-cream-light/85 absolute bottom-[24%] left-[22%] animate-float-delayed"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-light/75 absolute bottom-[30%] right-[15%] animate-float-slow"></span>
+            <span class="w-1 h-1 rounded-full bg-gold-light/90 absolute top-[45%] left-[8%] animate-float-slow"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-cream-light/70 absolute top-[15%] right-[35%] animate-float-delayed"></span>
+        </div>
 
-                <h1 class="font-serifHy text-4xl sm:text-5xl lg:text-[56px] font-semibold text-cream-light leading-[1.15]">
-                    Նրբաճաշակ թվային <br/>
-                    <span class="italic font-normal gold-foil-text">հրավիրատոմսեր</span>
-                </h1>
+        <!-- Swaying Botanical SVG Line-Art Corner Accents -->
+        <svg class="w-24 h-24 sm:w-36 sm:h-36 text-gold-light/35 absolute top-3 left-3 sm:top-6 sm:left-8 pointer-events-none animate-botanical" viewBox="0 0 120 120" fill="none">
+            <path d="M12 108C22 68 48 38 96 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M32 76C26 64 28 52 38 44" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M52 54C46 42 50 30 62 24" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M44 64C56 66 68 62 74 52" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M68 40C80 42 90 36 96 26" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        </svg>
 
-                <p class="text-sm sm:text-base text-cream-warm/90 leading-relaxed max-w-lg">
-                    Ընտրեք մեր պատրաստի հավաքածուից կամ պատվիրեք անհատական դիզայն՝ երաժշտությամբ, քարտեզով և հյուրերի հարմարավետ հաստատմամբ։
-                </p>
+        <svg class="w-24 h-24 sm:w-36 sm:h-36 text-gold-light/35 absolute bottom-3 right-3 sm:bottom-6 sm:right-8 pointer-events-none animate-botanical rotate-180" viewBox="0 0 120 120" fill="none">
+            <path d="M12 108C22 68 48 38 96 18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M32 76C26 64 28 52 38 44" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M52 54C46 42 50 30 62 24" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M44 64C56 66 68 62 74 52" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+            <path d="M68 40C80 42 90 36 96 26" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        </svg>
 
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="#collection" class="px-8 py-4 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light border border-gold-light/40 text-xs sm:text-sm font-medium tracking-wider shadow-[0_14px_30px_rgba(0,0,0,0.35)] transition-all active:scale-95 flex items-center gap-2.5">
-                        <span>Դիտել հավաքածուն</span>
-                        <span class="text-gold-light">↓</span>
-                    </a>
-                    <a href="#bespoke" class="px-7 py-4 rounded-full bg-cream-light/15 hover:bg-cream-light/25 backdrop-blur-md text-cream-light border border-cream-light/30 text-xs sm:text-sm font-medium tracking-wide transition-all">
-                        Անհատական դիզայն
-                    </a>
-                </div>
+        <!-- Centered Arched Editorial Card with Deep Burgundy-Espresso Glassmorphic Backdrop & Bright Light Typography -->
+        <div class="relative z-10 w-full max-w-lg rounded-t-[140px] rounded-b-3xl bg-gradient-to-b from-espresso-darkest/82 via-bordeaux-deep/85 to-espresso-darkest/88 backdrop-blur-md border border-gold-light/65 px-6 pt-12 pb-8 sm:px-10 sm:pt-14 sm:pb-10 text-center shadow-[0_25px_65px_rgba(20,10,6,0.65)] animate-hero-arch">
+            
+            <!-- Inner Thin Luminous Gold Arch Line -->
+            <div class="absolute inset-2.5 rounded-t-[132px] rounded-b-2xl border border-gold-light/40 pointer-events-none"></div>
+
+            <!-- Badge: L’Invitation -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-base/20 border border-gold-light/50 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#FAF6F0] font-semibold drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                    L’Invitation
+                </span>
+            </div>
+
+            <!-- Bright High-Contrast Armenian Headline -->
+            <h1 class="font-serifHy text-2xl sm:text-4xl font-semibold text-[#FFF9F2] leading-[1.2] drop-shadow-[0_2px_10px_rgba(24,12,8,0.65)]">
+                Նրբաճաշակ թվային <br/>
+                <span class="italic font-normal text-[#E5C585]">հրավիրատոմսեր</span>
+            </h1>
+
+            <!-- Bright Warm Cream Description -->
+            <p class="text-xs sm:text-sm text-[#FAF6F0]/95 mt-3 leading-relaxed max-w-sm mx-auto drop-shadow-[0_1px_4px_rgba(20,10,6,0.6)]">
+                Ընտրեք պատրաստի հավաքածուից կամ պատվիրեք անհատական դիզայն՝ անիմացիաներով և հյուրերի հարմարավետ RSVP հաստատմամբ։
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mt-5 sm:mt-6 relative z-10">
+                <a href="#collection" class="shimmer-btn px-5 py-2.5 sm:px-7 sm:py-3 rounded-full bg-gold-base hover:bg-gold-light text-espresso-darkest border border-cream-light/50 text-[11px] sm:text-xs font-semibold tracking-wider shadow-lg transition-all active:scale-95 flex items-center gap-2">
+                    <span>Ընտրել հրավիրատոմս</span>
+                    <span class="text-bordeaux-deep">↓</span>
+                </a>
+                <a href="#bespoke" class="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-white/10 hover:bg-white/20 text-[#FFF9F2] border border-[#E5C585]/65 text-[11px] sm:text-xs font-medium tracking-wide transition-all">
+                    Անհատական դիզայն
+                </a>
             </div>
         </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 4. CURATED COLLECTION (LIVE FIRST-FRAME PREVIEWS & CATEGORIES)            -->
+    <!-- 4. DUAL-DIRECTION EDITORIAL MARQUEE RIBBON                                -->
     <!-- ========================================================================= -->
-    <section id="collection" class="py-20 lg:py-28 px-5 sm:px-8 max-w-7xl mx-auto reveal-section">
+    <div class="bg-cream-warm/80 border-y border-gold-base/40 py-2.5 sm:py-3 overflow-hidden marquee-wrapper">
+        <div class="animate-marquee-right items-center font-serifDisplay text-xs sm:text-sm tracking-[0.22em] uppercase text-espresso-deep whitespace-nowrap">
+            <!-- Track A -->
+            <div class="flex items-center">
+                <span class="mx-4 font-semibold">HARMONY IN EVERY DETAIL</span>
+                <span class="text-bordeaux-base">✦</span>
+                <span class="mx-4 font-serifHy">ՆՐԲԱԳԵՂՈՒԹՅՈՒՆ ԱՄԵՆ ՄԱՆՐՈՒՔՈՒՄ</span>
+                <span class="text-bordeaux-base">✦</span>
+                <span class="mx-4 font-semibold">BESPOKE DIGITAL INVITATIONS</span>
+                <span class="text-bordeaux-base">✦</span>
+                <span class="mx-4 font-serifHy">ԱՆՀԱՏԱԿԱՆ ԹՎԱՅԻՆ ՀՐԱՎԻՐԱՏՈՄՍԵՐ</span>
+                <span class="text-bordeaux-base">✦</span>
+            </div>
+            <!-- Track B -->
+            <div class="flex items-center" aria-hidden="true">
+                <span class="mx-4 font-semibold">HARMONY IN EVERY DETAIL</span>
+                <span class="text-bordeaux-base">✦</span>
+                <span class="mx-4 font-serifHy">ՆՐԲԱԳԵՂՈՒԹՅՈՒՆ ԱՄԵՆ ՄԱՆՐՈՒՔՈՒՄ</span>
+                <span class="text-bordeaux-base">✦</span>
+                <span class="mx-4 font-semibold">BESPOKE DIGITAL INVITATIONS</span>
+                <span class="text-bordeaux-base">✦</span>
+                <span class="mx-4 font-serifHy">ԱՆՀԱՏԱԿԱՆ ԹՎԱՅԻՆ ՀՐԱՎԻՐԱՏՈՄՍԵՐ</span>
+                <span class="text-bordeaux-base">✦</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- 5. COLLECTION SHOWCASE ("Հավաքածու") WITH STAGGERED REVEAL & SHIMMER      -->
+    <!-- ========================================================================= -->
+    <section id="collection" class="py-12 sm:py-20 lg:py-24 px-3.5 sm:px-8 max-w-7xl mx-auto reveal-section">
         
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-7 sm:mb-12 gap-4">
             <div>
-                <span class="font-serifDisplay italic text-2xl text-bordeaux-base">La Collection Signature</span>
-                <h2 class="font-serifHy text-3xl sm:text-4xl font-semibold text-espresso-deep mt-1">
-                    Հրավիրատոմսերի հավաքածու
+                <span class="font-serifDisplay italic text-lg sm:text-2xl text-bordeaux-base">La Collection Signature</span>
+                <h2 class="font-serifHy text-2xl sm:text-4xl font-semibold text-espresso-deep mt-0.5">
+                    Հավաքածու
                 </h2>
-                <p class="text-xs sm:text-sm text-espresso-base/85 max-w-xl mt-2.5 leading-relaxed">
-                    Ընտրեք պատրաստի տարբերակներից որևէ մեկը, դիտեք կենդանի օրինակը հեռախոսի էկրանին և պատվիրեք 1 հպումով։
-                </p>
             </div>
 
-            <!-- Interactive Category Filter Pills -->
-            <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Հավաքածուի բաժիններ">
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Հավաքածուի բաժիններ">
                 <button type="button" onclick="filterTemplates('all', this)"
-                        class="filter-pill px-5 py-2.5 rounded-full bg-bordeaux-base text-cream-light text-xs font-medium tracking-wider shadow-sm transition-all">
+                        class="filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-bordeaux-base text-cream-light text-[11px] sm:text-xs font-medium tracking-wider shadow-sm transition-all duration-300">
                     Բոլորը
                 </button>
                 <button type="button" onclick="filterTemplates('wedding', this)"
-                        class="filter-pill px-5 py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-xs font-medium tracking-wider transition-all">
+                        class="filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-[11px] sm:text-xs font-medium tracking-wider transition-all duration-300">
                     Հարսանեկան
                 </button>
                 <button type="button" onclick="filterTemplates('birthday', this)"
-                        class="filter-pill px-5 py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-xs font-medium tracking-wider transition-all">
+                        class="filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-[11px] sm:text-xs font-medium tracking-wider transition-all duration-300">
                     Ծննդյան
                 </button>
                 <button type="button" onclick="filterTemplates('baptism', this)"
-                        class="filter-pill px-5 py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-xs font-medium tracking-wider transition-all">
+                        class="filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-[11px] sm:text-xs font-medium tracking-wider transition-all duration-300">
                     Մկրտության
                 </button>
                 <button type="button" onclick="filterTemplates('other', this)"
-                        class="filter-pill px-5 py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-xs font-medium tracking-wider transition-all">
+                        class="filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-[11px] sm:text-xs font-medium tracking-wider transition-all duration-300">
                     Այլ
                 </button>
             </div>
         </div>
 
-        <!-- Empty State for Baptism Tab -->
-        <div id="empty-category-state" class="hidden py-20 px-6 rounded-[36px] bg-cream-light border border-gold-base/40 text-center max-w-2xl mx-auto shadow-sm">
-            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-bordeaux-base/10 border border-bordeaux-base/30 flex items-center justify-center text-bordeaux-base font-serifDisplay italic text-2xl">
-                ✦
+        <!-- Animated Editorial Empty State for Baptism Tab -->
+        <div id="empty-category-state" class="hidden py-14 px-5 rounded-3xl bg-cream-light border border-gold-base/45 text-center max-w-xl mx-auto shadow-sm transition-all">
+            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-bordeaux-base/10 border border-bordeaux-base/30 flex items-center justify-center text-bordeaux-base animate-botanical">
+                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                    <path d="M6 26C9 16 15 10 26 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M12 20C10 16 11 12 15 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    <path d="M16 17C20 18 23 16 25 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
             </div>
-            <h3 class="font-serifHy text-2xl font-semibold text-espresso-deep">
+            <h3 class="font-serifHy text-xl sm:text-2xl font-semibold text-espresso-deep">
                 Տարբերակները շուտով կհամալրվեն
             </h3>
             <p class="text-xs sm:text-sm text-espresso-base/80 mt-2 max-w-md mx-auto leading-relaxed">
-                Մեր դիզայներները ներկայումս ստեղծում են մկրտության նոր հավաքածուն։ Կարող եք նաև պատվիրել անհատական դիզայն՝ հատուկ Ձեր փոքրիկի տոնի համար։
+                Ներկայումս մշակվում են մկրտության նոր տարբերակները։ Կարող եք նաև պատվիրել անհատական դիզայն՝ հատուկ Ձեր միջոցառման համար։
             </p>
-            <a href="#bespoke" class="inline-flex items-center gap-2 mt-6 px-7 py-3.5 rounded-full bg-bordeaux-base text-cream-light text-xs font-medium tracking-wider shadow-md hover:bg-bordeaux-light transition">
+            <a href="#bespoke" class="shimmer-btn inline-flex items-center gap-2 mt-5 px-6 py-3 rounded-full bg-bordeaux-base text-cream-light text-xs font-medium tracking-wider shadow-md hover:bg-bordeaux-light transition">
                 <span>Պատվիրել անհատական դիզայն</span>
                 <span class="text-gold-light">✦</span>
             </a>
         </div>
 
-        <!-- Luxury Stationery Catalog Grid -->
-        <div id="templates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+        <!-- Compact Grid: 2 Columns on Mobile (grid-cols-2), 3 Columns on Desktop (md:grid-cols-3) -->
+        <div id="templates-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 items-stretch">
 
             <!-- 1. ՀԱՐՍԱՆԵԿԱՆ: Velvet Minimal — 6,900 դրամ -->
-            <article data-category="wedding" class="template-card group bg-cream-light rounded-3xl p-5 border border-espresso-deep/15 shadow-[0_18px_45px_rgba(59,40,32,0.08)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between">
+            <article data-category="wedding" class="template-card stagger-card group bg-cream-light rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-espresso-deep/15 shadow-[0_10px_28px_rgba(59,38,29,0.07)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3.5">
-                        <span class="px-3.5 py-1 rounded-full bg-cream-warm text-espresso-deep text-[10px] uppercase tracking-[0.2em] font-semibold">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 sm:mb-3">
+                        <span class="self-start px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-cream-warm text-espresso-deep text-[8px] sm:text-[10px] uppercase tracking-[0.15em] font-semibold">
                             Հարսանեկան
                         </span>
-                        <span class="font-serifDisplay text-2xl font-bold text-bordeaux-base">
+                        <span class="font-serifDisplay text-base sm:text-2xl font-bold text-bordeaux-base">
                             6,900 դրամ
                         </span>
                     </div>
 
                     <div onclick="openPreviewModal('Velvet Minimal', '6,900 դրամ', 'https://lilharutyunyan003.github.io/AharonLusine/')"
-                         class="cursor-pointer relative w-[255px] h-[360px] mx-auto rounded-2xl overflow-hidden border border-gold-base/45 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                         class="cursor-pointer relative w-[157px] h-[225px] sm:w-[218px] sm:h-[305px] lg:w-[248px] lg:h-[345px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-gold-base/45 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                        <div class="card-shimmer-layer"></div>
                         <iframe src="https://lilharutyunyan003.github.io/AharonLusine/" title="Velvet Minimal առաջին կադր" loading="lazy" scrolling="no" tabindex="-1" class="live-card-frame"></iframe>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/55 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-                        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-cream-light/95 text-espresso-deep text-[11px] font-medium shadow whitespace-nowrap">
-                            Դիտել ամբողջական ↗
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/50 via-transparent to-transparent opacity-70 group-hover:opacity-30 transition-opacity"></div>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <h3 class="font-serifDisplay text-2xl font-semibold text-espresso-deep">Velvet Minimal</h3>
-                        <p class="text-xs text-espresso-light mt-0.5">Դասական նրբագեղություն և մինիմալիզմ</p>
+                    <div class="text-center mt-2.5 sm:mt-3.5">
+                        <h3 class="font-serifDisplay text-base sm:text-2xl font-semibold text-espresso-deep leading-tight">Velvet Minimal</h3>
+                        <p class="hidden sm:block text-xs text-espresso-light mt-0.5">Դասական նրբագեղություն և մինիմալիզմ</p>
                     </div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-espresso-deep/10 flex items-center gap-3">
+                <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-espresso-deep/10 flex items-center gap-1.5 sm:gap-2.5">
                     <button type="button" onclick="openPreviewModal('Velvet Minimal', '6,900 դրամ', 'https://lilharutyunyan003.github.io/AharonLusine/')"
-                            class="flex-1 py-3 px-4 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-xs font-medium tracking-wide transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-[9.5px] sm:text-xs font-medium transition text-center whitespace-nowrap">
                         Դիտել օրինակը
                     </button>
                     <button type="button" onclick="openOrderModal('Հարսանեկան — «Velvet Minimal» (6,900 դրամ)')"
-                            class="flex-1 py-3 px-4 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wide shadow-md transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-[9.5px] sm:text-xs font-medium shadow-sm transition text-center whitespace-nowrap">
                         Պատվիրել
                     </button>
                 </div>
             </article>
 
             <!-- 2. ՀԱՐՍԱՆԵԿԱՆ: Ivory Elegance — 12,900 դրամ -->
-            <article data-category="wedding" class="template-card group lg:mt-8 bg-bordeaux-base text-cream-light rounded-3xl p-5 border border-gold-base/55 shadow-[0_22px_55px_rgba(91,25,36,0.28)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between">
+            <article data-category="wedding" class="template-card stagger-card group bg-bordeaux-base text-cream-light rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-gold-base/55 shadow-[0_14px_35px_rgba(91,25,36,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3.5">
-                        <span class="px-3.5 py-1 rounded-full bg-gold-base/20 text-gold-light text-[10px] uppercase tracking-[0.2em] font-semibold">
-                            Հարսանեկան • Signature
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 sm:mb-3">
+                        <span class="self-start px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-gold-base/20 text-gold-light text-[8px] sm:text-[10px] uppercase tracking-[0.15em] font-semibold">
+                            Հարսանեկան
                         </span>
-                        <span class="font-serifDisplay text-2xl font-bold text-gold-light">
+                        <span class="font-serifDisplay text-base sm:text-2xl font-bold text-gold-light">
                             12,900 դրամ
                         </span>
                     </div>
 
                     <div onclick="openPreviewModal('Ivory Elegance', '12,900 դրամ', 'https://lilharutyunyan003.github.io/EmilTatev/')"
-                         class="cursor-pointer relative w-[255px] h-[360px] mx-auto rounded-2xl overflow-hidden border border-gold-light/45 bg-bordeaux-deep shadow-inner group-hover:border-gold-light transition-colors">
+                         class="cursor-pointer relative w-[157px] h-[225px] sm:w-[218px] sm:h-[305px] lg:w-[248px] lg:h-[345px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-gold-light/45 bg-bordeaux-deep shadow-inner group-hover:border-gold-light transition-colors">
+                        <div class="card-shimmer-layer"></div>
                         <iframe src="https://lilharutyunyan003.github.io/EmilTatev/" title="Ivory Elegance առաջին կադր" loading="lazy" scrolling="no" tabindex="-1" class="live-card-frame"></iframe>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/55 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-                        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-gold-base text-espresso-darkest text-[11px] font-semibold shadow whitespace-nowrap">
-                            Դիտել ամբողջական ↗
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/50 via-transparent to-transparent opacity-70 group-hover:opacity-30 transition-opacity"></div>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <h3 class="font-serifDisplay text-2xl font-semibold text-cream-light">Ivory Elegance</h3>
-                        <p class="text-xs text-gold-light/85 mt-0.5">Ամսագրային ոճ և ռոմանտիկ շեշտադրում</p>
+                    <div class="text-center mt-2.5 sm:mt-3.5">
+                        <h3 class="font-serifDisplay text-base sm:text-2xl font-semibold text-cream-light leading-tight">Ivory Elegance</h3>
+                        <p class="hidden sm:block text-xs text-gold-light/85 mt-0.5">Ամսագրային ոճ և ռոմանտիկ շեշտադրում</p>
                     </div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-gold-light/20 flex items-center gap-3">
+                <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-gold-light/20 flex items-center gap-1.5 sm:gap-2.5">
                     <button type="button" onclick="openPreviewModal('Ivory Elegance', '12,900 դրամ', 'https://lilharutyunyan003.github.io/EmilTatev/')"
-                            class="flex-1 py-3 px-4 rounded-full border border-gold-light/45 text-cream-light hover:bg-white/10 text-xs font-medium tracking-wide transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full border border-gold-light/45 text-cream-light hover:bg-white/10 text-[9.5px] sm:text-xs font-medium transition text-center whitespace-nowrap">
                         Դիտել օրինակը
                     </button>
                     <button type="button" onclick="openOrderModal('Հարսանեկան — «Ivory Elegance» (12,900 դրամ)')"
-                            class="flex-1 py-3 px-4 rounded-full bg-gold-base hover:brightness-105 text-espresso-darkest text-xs font-semibold tracking-wide shadow-md transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full bg-gold-base hover:brightness-105 text-espresso-darkest text-[9.5px] sm:text-xs font-semibold shadow-sm transition text-center whitespace-nowrap">
                         Պատվիրել
                     </button>
                 </div>
             </article>
 
             <!-- 3. ՀԱՐՍԱՆԵԿԱՆ: Burgundy Noir — 9,900 դրամ -->
-            <article data-category="wedding" class="template-card group bg-cream-light rounded-3xl p-5 border border-espresso-deep/15 shadow-[0_18px_45px_rgba(59,40,32,0.08)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between">
+            <article data-category="wedding" class="template-card stagger-card group bg-cream-light rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-espresso-deep/15 shadow-[0_10px_28px_rgba(59,38,29,0.07)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3.5">
-                        <span class="px-3.5 py-1 rounded-full bg-cream-warm text-espresso-deep text-[10px] uppercase tracking-[0.2em] font-semibold">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 sm:mb-3">
+                        <span class="self-start px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-cream-warm text-espresso-deep text-[8px] sm:text-[10px] uppercase tracking-[0.15em] font-semibold">
                             Հարսանեկան
                         </span>
-                        <span class="font-serifDisplay text-2xl font-bold text-bordeaux-base">
+                        <span class="font-serifDisplay text-base sm:text-2xl font-bold text-bordeaux-base">
                             9,900 դրամ
                         </span>
                     </div>
 
                     <div onclick="openPreviewModal('Burgundy Noir', '9,900 դրամ', 'https://lilharutyunyan003.github.io/ManvelSiranush/')"
-                         class="cursor-pointer relative w-[255px] h-[360px] mx-auto rounded-2xl overflow-hidden border border-gold-base/45 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                         class="cursor-pointer relative w-[157px] h-[225px] sm:w-[218px] sm:h-[305px] lg:w-[248px] lg:h-[345px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-gold-base/45 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                        <div class="card-shimmer-layer"></div>
                         <iframe src="https://lilharutyunyan003.github.io/ManvelSiranush/" title="Burgundy Noir առաջին կադր" loading="lazy" scrolling="no" tabindex="-1" class="live-card-frame"></iframe>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/55 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-                        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-cream-light/95 text-espresso-deep text-[11px] font-medium shadow whitespace-nowrap">
-                            Դիտել ամբողջական ↗
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/50 via-transparent to-transparent opacity-70 group-hover:opacity-30 transition-opacity"></div>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <h3 class="font-serifDisplay text-2xl font-semibold text-espresso-deep">Burgundy Noir</h3>
-                        <p class="text-xs text-espresso-light mt-0.5">Խորը երանգներ և հանդիսավոր տրամադրություն</p>
+                    <div class="text-center mt-2.5 sm:mt-3.5">
+                        <h3 class="font-serifDisplay text-base sm:text-2xl font-semibold text-espresso-deep leading-tight">Burgundy Noir</h3>
+                        <p class="hidden sm:block text-xs text-espresso-light mt-0.5">Խորը երանգներ և հանդիսավոր տրամադրություն</p>
                     </div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-espresso-deep/10 flex items-center gap-3">
+                <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-espresso-deep/10 flex items-center gap-1.5 sm:gap-2.5">
                     <button type="button" onclick="openPreviewModal('Burgundy Noir', '9,900 դրամ', 'https://lilharutyunyan003.github.io/ManvelSiranush/')"
-                            class="flex-1 py-3 px-4 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-xs font-medium tracking-wide transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-[9.5px] sm:text-xs font-medium transition text-center whitespace-nowrap">
                         Դիտել օրինակը
                     </button>
                     <button type="button" onclick="openOrderModal('Հարսանեկան — «Burgundy Noir» (9,900 դրամ)')"
-                            class="flex-1 py-3 px-4 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wide shadow-md transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-[9.5px] sm:text-xs font-medium shadow-sm transition text-center whitespace-nowrap">
                         Պատվիրել
                     </button>
                 </div>
             </article>
 
             <!-- 4. ՀԱՐՍԱՆԵԿԱՆ: Royal Atelier — 15,900 դրամ -->
-            <article data-category="wedding" class="template-card group bg-espresso-deep text-cream-light rounded-3xl p-5 border border-gold-base/45 shadow-[0_22px_55px_rgba(36,22,16,0.28)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between">
+            <article data-category="wedding" class="template-card stagger-card group bg-espresso-deep text-cream-light rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-gold-base/45 shadow-[0_14px_35px_rgba(43,26,19,0.22)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3.5">
-                        <span class="px-3.5 py-1 rounded-full bg-bordeaux-base text-gold-light text-[10px] uppercase tracking-[0.2em] font-semibold">
-                            Հարսանեկան • Luxe
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 sm:mb-3">
+                        <span class="self-start px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-bordeaux-base text-gold-light text-[8px] sm:text-[10px] uppercase tracking-[0.15em] font-semibold">
+                            Հարսանեկան
                         </span>
-                        <span class="font-serifDisplay text-2xl font-bold text-gold-light">
+                        <span class="font-serifDisplay text-base sm:text-2xl font-bold text-gold-light">
                             15,900 դրամ
                         </span>
                     </div>
 
                     <div onclick="openPreviewModal('Royal Atelier', '15,900 դրամ', 'https://lilharutyunyan003.github.io/ArturAnushik/')"
-                         class="cursor-pointer relative w-[255px] h-[360px] mx-auto rounded-2xl overflow-hidden border border-gold-base/45 bg-espresso-darkest shadow-inner group-hover:border-gold-light transition-colors">
+                         class="cursor-pointer relative w-[157px] h-[225px] sm:w-[218px] sm:h-[305px] lg:w-[248px] lg:h-[345px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-gold-base/45 bg-espresso-darkest shadow-inner group-hover:border-gold-light transition-colors">
+                        <div class="card-shimmer-layer"></div>
                         <iframe src="https://lilharutyunyan003.github.io/ArturAnushik/" title="Royal Atelier առաջին կադր" loading="lazy" scrolling="no" tabindex="-1" class="live-card-frame"></iframe>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/55 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-                        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-gold-base text-espresso-darkest text-[11px] font-semibold shadow whitespace-nowrap">
-                            Դիտել ամբողջական ↗
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/50 via-transparent to-transparent opacity-70 group-hover:opacity-30 transition-opacity"></div>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <h3 class="font-serifDisplay text-2xl font-semibold gold-foil-text">Royal Atelier</h3>
-                        <p class="text-xs text-cream-warm/80 mt-0.5">Բացառիկ անիմացիաներ և թագավորական էսթետիկա</p>
+                    <div class="text-center mt-2.5 sm:mt-3.5">
+                        <h3 class="font-serifDisplay text-base sm:text-2xl font-semibold gold-foil-text leading-tight">Royal Atelier</h3>
+                        <p class="hidden sm:block text-xs text-cream-warm/80 mt-0.5">Բացառիկ անիմացիաներ և թագավորական էսթետիկա</p>
                     </div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-cream-light/15 flex items-center gap-3">
+                <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-cream-light/15 flex items-center gap-1.5 sm:gap-2.5">
                     <button type="button" onclick="openPreviewModal('Royal Atelier', '15,900 դրամ', 'https://lilharutyunyan003.github.io/ArturAnushik/')"
-                            class="flex-1 py-3 px-4 rounded-full border border-gold-base/45 text-cream-light hover:bg-white/10 text-xs font-medium tracking-wide transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full border border-gold-base/45 text-cream-light hover:bg-white/10 text-[9.5px] sm:text-xs font-medium transition text-center whitespace-nowrap">
                         Դիտել օրինակը
                     </button>
-                    <button type="button" onclick="openOrderModal('Հարսանեկան Luxe — «Royal Atelier» (15,900 դրամ)')"
-                            class="flex-1 py-3 px-4 rounded-full bg-gold-base hover:brightness-105 text-espresso-darkest text-xs font-semibold tracking-wide shadow-md transition text-center">
+                    <button type="button" onclick="openOrderModal('Հարսանեկան — «Royal Atelier» (15,900 դրամ)')"
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full bg-gold-base hover:brightness-105 text-espresso-darkest text-[9.5px] sm:text-xs font-semibold shadow-sm transition text-center whitespace-nowrap">
                         Պատվիրել
                     </button>
                 </div>
             </article>
 
             <!-- 5. ԾՆՆԴՅԱՆ: Golden Celebration — 10,900 դրամ -->
-            <article data-category="birthday" class="template-card group lg:mt-8 bg-cream-light rounded-3xl p-5 border border-espresso-deep/15 shadow-[0_18px_45px_rgba(59,40,32,0.08)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between">
+            <article data-category="birthday" class="template-card stagger-card group bg-cream-light rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-espresso-deep/15 shadow-[0_10px_28px_rgba(59,38,29,0.07)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3.5">
-                        <span class="px-3.5 py-1 rounded-full bg-bordeaux-base/10 text-bordeaux-base text-[10px] uppercase tracking-[0.2em] font-semibold">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 sm:mb-3">
+                        <span class="self-start px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-bordeaux-base/10 text-bordeaux-base text-[8px] sm:text-[10px] uppercase tracking-[0.15em] font-semibold">
                             Ծննդյան
                         </span>
-                        <span class="font-serifDisplay text-2xl font-bold text-bordeaux-base">
+                        <span class="font-serifDisplay text-base sm:text-2xl font-bold text-bordeaux-base">
                             10,900 դրամ
                         </span>
                     </div>
 
                     <div onclick="openPreviewModal('Golden Celebration', '10,900 դրամ', 'https://lilharutyunyan003.github.io/Arensbirthday/')"
-                         class="cursor-pointer relative w-[255px] h-[360px] mx-auto rounded-2xl overflow-hidden border border-gold-base/45 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                         class="cursor-pointer relative w-[157px] h-[225px] sm:w-[218px] sm:h-[305px] lg:w-[248px] lg:h-[345px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-gold-base/45 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                        <div class="card-shimmer-layer"></div>
                         <iframe src="https://lilharutyunyan003.github.io/Arensbirthday/" title="Golden Celebration առաջին կադր" loading="lazy" scrolling="no" tabindex="-1" class="live-card-frame"></iframe>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/55 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-                        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-cream-light/95 text-espresso-deep text-[11px] font-medium shadow whitespace-nowrap">
-                            Դիտել ամբողջական ↗
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/50 via-transparent to-transparent opacity-70 group-hover:opacity-30 transition-opacity"></div>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <h3 class="font-serifDisplay text-2xl font-semibold text-espresso-deep">Golden Celebration</h3>
-                        <p class="text-xs text-espresso-light mt-0.5">Տոնական տարեդարձի ժամանակակից հրավիրատոմս</p>
+                    <div class="text-center mt-2.5 sm:mt-3.5">
+                        <h3 class="font-serifDisplay text-base sm:text-2xl font-semibold text-espresso-deep leading-tight">Golden Celebration</h3>
+                        <p class="hidden sm:block text-xs text-espresso-light mt-0.5">Տոնական տարեդարձի ժամանակակից հրավիրատոմս</p>
                     </div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-espresso-deep/10 flex items-center gap-3">
+                <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-espresso-deep/10 flex items-center gap-1.5 sm:gap-2.5">
                     <button type="button" onclick="openPreviewModal('Golden Celebration', '10,900 դրամ', 'https://lilharutyunyan003.github.io/Arensbirthday/')"
-                            class="flex-1 py-3 px-4 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-xs font-medium tracking-wide transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-[9.5px] sm:text-xs font-medium transition text-center whitespace-nowrap">
                         Դիտել օրինակը
                     </button>
                     <button type="button" onclick="openOrderModal('Ծննդյան — «Golden Celebration» (10,900 դրամ)')"
-                            class="flex-1 py-3 px-4 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wide shadow-md transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-[9.5px] sm:text-xs font-medium shadow-sm transition text-center whitespace-nowrap">
                         Պատվիրել
                     </button>
                 </div>
             </article>
 
             <!-- 6. ԱՅԼ (Bride to Be): Silk & Champagne — 12,900 դրամ -->
-            <article data-category="other" class="template-card group bg-cream-light rounded-3xl p-5 border border-gold-base/60 shadow-[0_18px_45px_rgba(59,40,32,0.1)] hover:-translate-y-2 transition-all duration-500 flex flex-col justify-between">
+            <article data-category="other" class="template-card stagger-card group bg-cream-light rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 border border-gold-base/60 shadow-[0_10px_28px_rgba(59,38,29,0.09)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
                 <div>
-                    <div class="flex items-center justify-between mb-3.5">
-                        <span class="px-3.5 py-1 rounded-full bg-gold-base/25 text-espresso-deep text-[10px] uppercase tracking-[0.2em] font-semibold">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2 sm:mb-3">
+                        <span class="self-start px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-gold-base/25 text-espresso-deep text-[8px] sm:text-[10px] uppercase tracking-[0.15em] font-semibold">
                             Այլ • Bride to Be
                         </span>
-                        <span class="font-serifDisplay text-2xl font-bold text-bordeaux-base">
+                        <span class="font-serifDisplay text-base sm:text-2xl font-bold text-bordeaux-base">
                             12,900 դրամ
                         </span>
                     </div>
 
                     <div onclick="openPreviewModal('Silk & Champagne', '12,900 դրամ', 'https://lilharutyunyan003.github.io/Naresbridetobe/')"
-                         class="cursor-pointer relative w-[255px] h-[360px] mx-auto rounded-2xl overflow-hidden border border-gold-base/55 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                         class="cursor-pointer relative w-[157px] h-[225px] sm:w-[218px] sm:h-[305px] lg:w-[248px] lg:h-[345px] mx-auto rounded-xl sm:rounded-2xl overflow-hidden border border-gold-base/55 bg-cream-base shadow-inner group-hover:border-bordeaux-base transition-colors">
+                        <div class="card-shimmer-layer"></div>
                         <iframe src="https://lilharutyunyan003.github.io/Naresbridetobe/" title="Silk & Champagne առաջին կադր" loading="lazy" scrolling="no" tabindex="-1" class="live-card-frame"></iframe>
-                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/55 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity"></div>
-                        <span class="absolute bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-cream-light/95 text-espresso-deep text-[11px] font-medium shadow whitespace-nowrap">
-                            Դիտել ամբողջական ↗
-                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-espresso-darkest/50 via-transparent to-transparent opacity-70 group-hover:opacity-30 transition-opacity"></div>
                     </div>
 
-                    <div class="text-center mt-4">
-                        <h3 class="font-serifDisplay text-2xl font-semibold text-espresso-deep">Silk & Champagne</h3>
-                        <p class="text-xs text-espresso-light mt-0.5">Bride to Be և հատուկ երեկույթների համար</p>
+                    <div class="text-center mt-2.5 sm:mt-3.5">
+                        <h3 class="font-serifDisplay text-base sm:text-2xl font-semibold text-espresso-deep leading-tight">Silk & Champagne</h3>
+                        <p class="hidden sm:block text-xs text-espresso-light mt-0.5">Bride to Be և հատուկ երեկույթների համար</p>
                     </div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-espresso-deep/10 flex items-center gap-3">
+                <div class="pt-2.5 sm:pt-4 mt-2.5 sm:mt-4 border-t border-espresso-deep/10 flex items-center gap-1.5 sm:gap-2.5">
                     <button type="button" onclick="openPreviewModal('Silk & Champagne', '12,900 դրամ', 'https://lilharutyunyan003.github.io/Naresbridetobe/')"
-                            class="flex-1 py-3 px-4 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-xs font-medium tracking-wide transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full border border-espresso-deep/25 text-espresso-deep hover:bg-cream-warm text-[9.5px] sm:text-xs font-medium transition text-center whitespace-nowrap">
                         Դիտել օրինակը
                     </button>
                     <button type="button" onclick="openOrderModal('Այլ (Bride to Be) — «Silk & Champagne» (12,900 դրամ)')"
-                            class="flex-1 py-3 px-4 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wide shadow-md transition text-center">
+                            class="flex-1 py-2 px-1.5 sm:py-2.5 sm:px-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-[9.5px] sm:text-xs font-medium shadow-sm transition text-center whitespace-nowrap">
                         Պատվիրել
                     </button>
                 </div>
@@ -540,176 +777,233 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 5. HOW TO ORDER (ԻՆՉՊԵՍ ՊԱՏՎԻՐԵԼ — 3 STEPS)                              -->
+    <!-- 6. HOW TO ORDER ("Ինչպես պատվիրել") WITH ANIMATED GOLD CONNECTING LINE      -->
     <!-- ========================================================================= -->
-    <section id="how-it-works" class="py-20 px-5 sm:px-8 max-w-7xl mx-auto reveal-section">
-        <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="font-serifDisplay italic text-2xl text-bordeaux-base">Processus de Création</span>
-            <h2 class="font-serifHy text-3xl sm:text-4xl font-semibold text-espresso-deep mt-1">
+    <section id="how-it-works" class="py-12 sm:py-20 px-3.5 sm:px-8 max-w-7xl mx-auto reveal-section">
+        <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-12">
+            <span class="font-serifDisplay italic text-lg sm:text-2xl text-bordeaux-base">Processus de Création</span>
+            <h2 class="font-serifHy text-2xl sm:text-4xl font-semibold text-espresso-deep mt-0.5">
                 Ինչպես պատվիրել
             </h2>
-            <p class="text-xs sm:text-sm text-espresso-base/80 mt-2.5">
-                Ընդամենը 3 պարզ քայլ՝ Ձեր անհատական թվային հրավիրատոմսը ստանալու համար։
-            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <!-- Step 1 -->
-            <div class="rounded-3xl bg-cream-light p-8 border border-espresso-deep/15 shadow-sm relative overflow-hidden">
-                <span class="font-serifDisplay text-6xl font-bold text-bordeaux-base/10 absolute top-4 right-6">01</span>
-                <div class="w-11 h-11 rounded-full bg-bordeaux-base text-gold-light flex items-center justify-center font-serifDisplay italic text-xl mb-5">
-                    I
-                </div>
-                <h3 class="font-serifHy text-xl font-semibold text-espresso-deep">
-                    Ընտրեք դիզայնը
-                </h3>
-                <p class="text-xs sm:text-sm text-espresso-base/85 mt-2.5 leading-relaxed">
-                    Ընտրեք մեր պատրաստի հավաքածուից նախընտրած տարբերակը կամ լրացրեք անհատական դիզայնի հայտը՝ նշելով Ձեր ցանկալի ոճն ու գույները։
-                </p>
-            </div>
+        <div class="relative">
+            <!-- Animated Gold Connecting Line Behind Step Badges -->
+            <div class="hidden sm:block absolute top-11 left-[16%] right-[16%] h-[2px] animated-gold-line z-0 rounded-full"></div>
 
-            <!-- Step 2 -->
-            <div class="rounded-3xl bg-cream-warm/80 p-8 border border-gold-base/40 shadow-sm relative overflow-hidden">
-                <span class="font-serifDisplay text-6xl font-bold text-espresso-deep/10 absolute top-4 right-6">02</span>
-                <div class="w-11 h-11 rounded-full bg-espresso-deep text-gold-light flex items-center justify-center font-serifDisplay italic text-xl mb-5">
-                    II
+            <!-- Compact 3-Column Horizontal Grid Even on Mobile -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-6 relative z-10">
+                <!-- Step 1 -->
+                <div class="rounded-2xl sm:rounded-3xl bg-cream-light p-3 sm:p-7 border border-espresso-deep/15 shadow-sm hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+                    <span class="font-serifDisplay text-3xl sm:text-6xl font-bold text-bordeaux-base/10 absolute top-2 right-2.5 sm:top-4 sm:right-6">01</span>
+                    <div class="w-7 h-7 sm:w-11 sm:h-11 rounded-full bg-bordeaux-base text-gold-light flex items-center justify-center font-serifDisplay italic text-xs sm:text-lg mb-2.5 sm:mb-4 animate-step-badge">
+                        01
+                    </div>
+                    <h3 class="font-serifHy text-xs sm:text-xl font-semibold text-espresso-deep leading-snug">
+                        Ընտրեք տարբերակը
+                    </h3>
+                    <p class="text-[10px] sm:text-sm text-espresso-base/85 mt-1.5 sm:mt-2.5 leading-snug sm:leading-relaxed">
+                        Ընտրեք պատրաստի հավաքածուից կամ լրացրեք անհատական հայտ։
+                    </p>
                 </div>
-                <h3 class="font-serifHy text-xl font-semibold text-espresso-deep">
-                    Ուղարկեք տվյալները
-                </h3>
-                <p class="text-xs sm:text-sm text-espresso-base/85 mt-2.5 leading-relaxed">
-                    Հայտը լրացնելուց հետո հաղորդագրությունը կուղարկվի մեր Telegram, WhatsApp կամ Viber համարին (+374 93 230 141), որտեղ կճշտենք տեքստերն ու լուսանկարները։
-                </p>
-            </div>
 
-            <!-- Step 3 -->
-            <div class="rounded-3xl bg-cream-light p-8 border border-espresso-deep/15 shadow-sm relative overflow-hidden">
-                <span class="font-serifDisplay text-6xl font-bold text-bordeaux-base/10 absolute top-4 right-6">03</span>
-                <div class="w-11 h-11 rounded-full bg-bordeaux-base text-gold-light flex items-center justify-center font-serifDisplay italic text-xl mb-5">
-                    III
+                <!-- Step 2 -->
+                <div class="rounded-2xl sm:rounded-3xl bg-cream-warm/85 p-3 sm:p-7 border border-gold-base/45 shadow-sm hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+                    <span class="font-serifDisplay text-3xl sm:text-6xl font-bold text-espresso-deep/10 absolute top-2 right-2.5 sm:top-4 sm:right-6">02</span>
+                    <div class="w-7 h-7 sm:w-11 sm:h-11 rounded-full bg-espresso-deep text-gold-light flex items-center justify-center font-serifDisplay italic text-xs sm:text-lg mb-2.5 sm:mb-4 animate-step-badge" style="animation-delay: 1s;">
+                        02
+                    </div>
+                    <h3 class="font-serifHy text-xs sm:text-xl font-semibold text-espresso-deep leading-snug">
+                        Ուղարկեք տվյալները
+                    </h3>
+                    <p class="text-[10px] sm:text-sm text-espresso-base/85 mt-1.5 sm:mt-2.5 leading-snug sm:leading-relaxed">
+                        Ուղարկեք տեքստերն ու նկարները Telegram, WhatsApp կամ Viber-ով։
+                    </p>
                 </div>
-                <h3 class="font-serifHy text-xl font-semibold text-espresso-deep">
-                    Ստացեք պատրաստի հղումը
-                </h3>
-                <p class="text-xs sm:text-sm text-espresso-base/85 mt-2.5 leading-relaxed">
-                    24 ժամվա ընթացքում կստանաք Ձեր անհատական հղումը, որը կարող եք հեշտությամբ ուղարկել բոլոր հյուրերին։
-                </p>
+
+                <!-- Step 3 -->
+                <div class="rounded-2xl sm:rounded-3xl bg-cream-light p-3 sm:p-7 border border-espresso-deep/15 shadow-sm hover:-translate-y-1.5 transition-transform duration-300 relative overflow-hidden">
+                    <span class="font-serifDisplay text-3xl sm:text-6xl font-bold text-bordeaux-base/10 absolute top-2 right-2.5 sm:top-4 sm:right-6">03</span>
+                    <div class="w-7 h-7 sm:w-11 sm:h-11 rounded-full bg-bordeaux-base text-gold-light flex items-center justify-center font-serifDisplay italic text-xs sm:text-lg mb-2.5 sm:mb-4 animate-step-badge" style="animation-delay: 2s;">
+                        03
+                    </div>
+                    <h3 class="font-serifHy text-xs sm:text-xl font-semibold text-espresso-deep leading-snug">
+                        Ստացեք հղումը
+                    </h3>
+                    <p class="text-[10px] sm:text-sm text-espresso-base/85 mt-1.5 sm:mt-2.5 leading-snug sm:leading-relaxed">
+                        1–3 աշխատանքային օրում ստացեք պատրաստի անհատական հղումը։
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 6. CUSTOM DESIGN REQUEST SECTION (ԱՆՀԱՏԱԿԱՆ ԴԻԶԱՅՆ + MESSENGERS)         -->
+    <!-- 7. BESPOKE CUSTOM DESIGN ("Անհատական դիզայն") WITH ROTATING WAX SEAL EMBLEM -->
     <!-- ========================================================================= -->
-    <section id="bespoke" class="py-20 px-5 sm:px-8 reveal-section">
-        <div class="max-w-6xl mx-auto rounded-[40px] bg-gradient-to-br from-bordeaux-deep via-bordeaux-base to-espresso-darkest text-cream-light p-7 sm:p-12 lg:p-14 relative overflow-hidden border border-gold-base/45 shadow-[0_30px_75px_rgba(65,16,24,0.3)]">
+    <section id="bespoke" class="py-12 sm:py-20 px-3.5 sm:px-8 reveal-section">
+        <div class="max-w-6xl mx-auto rounded-3xl sm:rounded-[40px] bg-gradient-to-br from-bordeaux-deep via-bordeaux-base to-espresso-darkest text-cream-light p-5 sm:p-11 lg:p-14 relative overflow-hidden border border-gold-base/45 shadow-[0_24px_60px_rgba(65,16,25,0.28)]">
             
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start relative z-10">
-                <!-- Left Editorial Description (5 Cols) -->
-                <div class="lg:col-span-5 space-y-5">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold-light/40 text-gold-light text-[11px] uppercase tracking-[0.24em]">
-                        <span>✦</span>
-                        <span>Bespoke Sur-Mesure</span>
+            <!-- Floating Background Botanical Filigree -->
+            <svg class="w-64 h-64 text-gold-light/[0.06] absolute -bottom-10 -left-10 pointer-events-none animate-botanical" viewBox="0 0 200 200" fill="none">
+                <path d="M20 180C40 110 85 60 175 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M55 125C45 105 48 85 65 72" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M88 90C78 70 85 50 105 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M75 105C95 108 115 100 125 84" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M115 65C135 68 152 58 162 42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center relative z-10">
+                <!-- Left Description & Rotating Circular Gold Stamp (5 Cols) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center justify-between lg:justify-start gap-4">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-gold-light/40 text-gold-light text-[10px] sm:text-[11px] uppercase tracking-[0.2em]">
+                                <span>✦</span>
+                                <span>Bespoke Sur-Mesure</span>
+                            </div>
+
+                            <h2 class="font-serifHy text-2xl sm:text-4xl font-semibold leading-tight">
+                                Անհատական դիզայն <br/>
+                                <span class="italic font-normal text-gold-light">միայն Ձեզ համար</span>
+                            </h2>
+                        </div>
+
+                        <!-- Slowly Rotating Circular Gold Stamp Emblem around L'I Monogram -->
+                        <div class="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
+                            <svg class="w-full h-full animate-spin-seal" viewBox="0 0 120 120">
+                                <defs>
+                                    <path id="bespoke-seal-circle" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+                                </defs>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="#DFC597" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.65"/>
+                                <text fill="#DFC597" font-size="8.6" font-weight="600" letter-spacing="2.2" font-family="'Cormorant Garamond', serif">
+                                    <textPath href="#bespoke-seal-circle" startOffset="0%">
+                                        L’INVITATION • BESPOKE DESIGN •
+                                    </textPath>
+                                </text>
+                            </svg>
+                            <div class="absolute w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-bordeaux-deep border border-gold-base/80 flex items-center justify-center shadow-inner">
+                                <span class="font-serifDisplay italic text-xl sm:text-2xl font-semibold text-cream-light">L’I</span>
+                            </div>
+                        </div>
                     </div>
 
-                    <h2 class="font-serifHy text-3xl sm:text-4xl font-semibold leading-tight">
-                        Անհատական դիզայն <br/>
-                        <span class="italic font-normal text-gold-light">զրոյից՝ միայն Ձեզ համար</span>
-                    </h2>
-
                     <p class="text-xs sm:text-sm text-cream-warm/90 leading-relaxed">
-                        Նկարագրեք Ձեր նախընտրած ոճը, ընտրեք գունային գամման և կցեք օրինակ ֆայլ կամ լուսանկար։ Հայտը ուղիղ կուղարկվի մեր Telegram, WhatsApp կամ Viber համարին։
+                        Նկարագրեք Ձեր նախընտրած ոճը, ընտրեք գունային գամման և կցեք օրինակ կամ տրամադրության նկար։ Հայտը ուղիղ կուղարկվի մեր Telegram, WhatsApp կամ Viber համարին։
                     </p>
 
-                    <div class="pt-4 border-t border-gold-light/20 space-y-2 text-xs text-gold-light/95">
-                        <p>✦ Ուղիղ կապ՝ <span class="font-semibold text-cream-light">+374 93 230 141</span> (Telegram / WhatsApp / Viber)</p>
-                        <p>✦ Անհատական կառուցվածք և անիմացիաներ</p>
+                    <div class="pt-2 border-t border-gold-light/20 text-[11px] sm:text-xs text-gold-light/95">
+                        ✦ Ուղիղ կապ՝ <span class="font-semibold text-cream-light whitespace-nowrap">+374 93 230 141</span>
                     </div>
                 </div>
 
-                <!-- Right Custom Form (7 Cols) -->
-                <div class="lg:col-span-7 bg-cream-light text-espresso-deep rounded-3xl p-6 sm:p-8 border border-gold-base/50 shadow-xl">
-                    <form id="custom-bespoke-form" onsubmit="sendCustomDesignRequest(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Right Compact Custom Form (7 Cols) -->
+                <div class="lg:col-span-7 bg-cream-light text-espresso-deep rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-gold-base/50 shadow-xl">
+                    <form id="custom-bespoke-form" onsubmit="sendCustomDesignRequest(event)" class="space-y-3 sm:space-y-4">
+                        <!-- Row 1: Name & Event Type -->
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
                             <div>
-                                <label for="bespoke-name" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
+                                <label for="bespoke-name" class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
                                     Ձեր անունը *
                                 </label>
                                 <input id="bespoke-name" type="text" required placeholder="Օր․՝ Աննա"
-                                       class="w-full px-4 py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
+                                       class="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-xs sm:text-sm focus:outline-none focus:border-bordeaux-base">
                             </div>
 
                             <div>
-                                <label for="bespoke-event" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
-                                    Միջոցառման տեսակը
+                                <label for="bespoke-event" class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
+                                    Միջոցառումը
                                 </label>
                                 <select id="bespoke-event"
-                                        class="w-full px-4 py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
+                                        class="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-xs sm:text-sm focus:outline-none focus:border-bordeaux-base">
                                     <option value="Հարսանեկան">Հարսանեկան</option>
                                     <option value="Մկրտության">Մկրտության</option>
                                     <option value="Ծննդյան">Ծննդյան</option>
                                     <option value="Bride to Be">Bride to Be</option>
-                                    <option value="Այլ միջոցառում">Այլ միջոցառում</option>
+                                    <option value="Այլ">Այլ</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Row 2: Preferred Style & Color Palette Selectors -->
+                        <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
                             <div>
-                                <label for="bespoke-style" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
+                                <label for="bespoke-style" class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
                                     Նախընտրած ոճը *
                                 </label>
-                                <input id="bespoke-style" type="text" required placeholder="Օր․՝ Դասական, Մինիմալ, Ծաղկային"
-                                       class="w-full px-4 py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
+                                <select id="bespoke-style"
+                                        class="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-xs sm:text-sm focus:outline-none focus:border-bordeaux-base">
+                                    <option value="Դասական / Old Money">Դասական / Old Money</option>
+                                    <option value="Մինիմալիստական">Մինիմալիստական</option>
+                                    <option value="Ամսագրային / Editorial">Ամսագրային / Editorial</option>
+                                    <option value="Ծաղկային / Ռոմանտիկ">Ծաղկային / Ռոմանտիկ</option>
+                                    <option value="Այլ">Այլ</option>
+                                </select>
                             </div>
 
                             <div>
-                                <label for="bespoke-colors" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
+                                <label for="bespoke-colors" class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
                                     Գունային գամման *
                                 </label>
-                                <input id="bespoke-colors" type="text" required placeholder="Օր․՝ Բեժ, բորդո և ոսկեգույն"
-                                       class="w-full px-4 py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
+                                <select id="bespoke-colors"
+                                        class="w-full px-3 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-xs sm:text-sm focus:outline-none focus:border-bordeaux-base">
+                                    <option value="Բեժ և Ոսկեգույն">Բեժ և Ոսկեգույն</option>
+                                    <option value="Բորդո և Կրեմագույն">Բորդո և Կրեմագույն</option>
+                                    <option value="Շագանակագույն և Փղոսկր">Շագանակագույն և Փղոսկր</option>
+                                    <option value="Սև և Սպիտակ">Սև և Սպիտակ</option>
+                                    <option value="Այլ">Այլ</option>
+                                </select>
                             </div>
                         </div>
 
-                        <!-- File Attachment Field -->
-                        <div>
-                            <label for="bespoke-file" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
-                                Կցել օրինակ ֆայլ կամ լուսանկար (ըստ ցանկության)
-                            </label>
-                            <label for="bespoke-file"
-                                   class="flex items-center justify-between px-4 py-3 rounded-xl bg-cream-base border border-dashed border-bordeaux-base/45 cursor-pointer hover:bg-cream-warm/60 transition">
-                                <span id="file-label-text" class="text-xs text-espresso-base truncate">
-                                    Ընտրել ֆայլ (նկար, PDF կամ հղում)...
-                                </span>
-                                <span class="px-3 py-1 rounded-full bg-bordeaux-base text-cream-light text-[11px] font-medium shrink-0">
-                                    Կցել ֆայլ
-                                </span>
-                            </label>
-                            <input id="bespoke-file" type="file" accept="image/*,.pdf,.doc,.docx" onchange="updateAttachedFileName(this)" class="hidden">
+                        <!-- Row 3: File Attachment & Notes -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
+                            <div>
+                                <label for="bespoke-file" class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
+                                    Ֆայլ կցել՝ օրինակ կամ տրամադրության նկար
+                                </label>
+                                <label for="bespoke-file"
+                                       class="flex items-center justify-between px-3 py-2 sm:py-2.5 rounded-xl bg-cream-base border border-dashed border-bordeaux-base/45 cursor-pointer hover:bg-cream-warm/60 transition">
+                                    <span id="file-label-text" class="text-[11px] text-espresso-base truncate pr-2">
+                                        Ընտրել ֆայլ / նկար...
+                                    </span>
+                                    <span class="px-2.5 py-1 rounded-full bg-bordeaux-base text-cream-light text-[10px] font-medium shrink-0">
+                                        Կցել
+                                    </span>
+                                </label>
+                                <input id="bespoke-file" type="file" accept="image/*,.pdf,.doc,.docx" onchange="updateAttachedFileName(this)" class="hidden">
+                            </div>
+
+                            <div>
+                                <label for="bespoke-notes" class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
+                                    Լրացուցիչ նշումներ
+                                </label>
+                                <input id="bespoke-notes" type="text" placeholder="Ամսաթիվ կամ ցանկություններ"
+                                       class="w-full px-3 py-2 sm:py-2.5 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-xs sm:text-sm focus:outline-none focus:border-bordeaux-base">
+                            </div>
                         </div>
 
                         <!-- Messenger Platform Selector -->
                         <div>
-                            <label class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
-                                Ուղարկել հայտը (+374 93 230 141)՝
+                            <label class="block text-[10px] sm:text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
+                                Ուղարկել հայտը (<span class="whitespace-nowrap">+374 93 230 141</span>)՝
                             </label>
-                            <div class="grid grid-cols-3 gap-2.5">
+                            <div class="grid grid-cols-3 gap-2">
                                 <label class="cursor-pointer">
                                     <input type="radio" name="bespoke-messenger" value="telegram" checked class="peer hidden">
-                                    <div class="py-2.5 px-3 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
+                                    <div class="py-2 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-[11px] sm:text-xs font-medium transition">
                                         Telegram
                                     </div>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="bespoke-messenger" value="whatsapp" class="peer hidden">
-                                    <div class="py-2.5 px-3 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
+                                    <div class="py-2 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-[11px] sm:text-xs font-medium transition">
                                         WhatsApp
                                     </div>
                                 </label>
                                 <label class="cursor-pointer">
                                     <input type="radio" name="bespoke-messenger" value="viber" class="peer hidden">
-                                    <div class="py-2.5 px-3 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
+                                    <div class="py-2 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-[11px] sm:text-xs font-medium transition">
                                         Viber
                                     </div>
                                 </label>
@@ -717,7 +1011,7 @@
                         </div>
 
                         <button type="submit"
-                                class="w-full py-4 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs sm:text-sm font-medium tracking-wider shadow-lg transition active:scale-[0.99] flex items-center justify-center gap-2">
+                                class="shimmer-btn w-full py-3 sm:py-3.5 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs sm:text-sm font-medium tracking-wider shadow-lg transition active:scale-[0.99] flex items-center justify-center gap-2">
                             <span>Ուղարկել հայտը</span>
                             <span class="text-gold-light">↗</span>
                         </button>
@@ -728,40 +1022,41 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 7. ABOUT US SECTION ("Մեր մասին" MAIN HEADING + SEMI-TRANSPARENT BG)      -->
+    <!-- 8. ABOUT US ("Մեր մասին") WITH TRANSLUCENT PARALLAX BACKGROUND             -->
     <!-- ========================================================================= -->
-    <section id="about" class="relative py-24 lg:py-32 px-5 sm:px-8 overflow-hidden reveal-section bg-cream-base border-t border-espresso-deep/10">
-        <!-- Subtle Semi-Transparent Romantic Stationery Gallery Background Image -->
-        <img src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/L_Invitation__A_Romantic_Stationery_Gallery_1.png?v=1796283253"
+    <section id="about" class="relative py-14 sm:py-24 px-3.5 sm:px-8 overflow-hidden reveal-section bg-cream-base border-t border-espresso-deep/10">
+        <!-- Soft Translucent Parallax Background Layer (opacity-20) -->
+        <img id="about-parallax-bg"
+             src="https://cdn.shopify.com/s/files/1/0771/6290/5791/files/L_Invitation__A_Romantic_Stationery_Gallery_1.png?v=1796283253"
              alt="L’Invitation Romantic Stationery Gallery"
              onerror="this.style.display='none';"
-             class="absolute inset-0 w-full h-full object-cover object-center opacity-[0.16] pointer-events-none">
+             class="absolute inset-0 w-full h-[115%] -top-[7%] object-cover object-center opacity-20 pointer-events-none transition-transform duration-150 ease-out">
 
-        <!-- Soft Translucent Warm Beige Veil for Clean Editorial Legibility -->
-        <div class="absolute inset-0 bg-gradient-to-b from-cream-base/75 via-cream-light/55 to-cream-base/80 pointer-events-none"></div>
+        <!-- Warm Beige Translucent Gradient Veil -->
+        <div class="absolute inset-0 bg-gradient-to-b from-cream-base/75 via-cream-light/50 to-cream-base/80 pointer-events-none"></div>
 
-        <!-- Centered Glassmorphic Editorial Frame -->
-        <div class="relative z-10 max-w-4xl mx-auto rounded-[40px] bg-cream-light/85 backdrop-blur-md border border-gold-base/45 p-8 sm:p-12 lg:p-14 text-center shadow-[0_24px_60px_rgba(59,40,32,0.1)] space-y-6">
+        <!-- Centered Glassmorphic Frame -->
+        <div class="relative z-10 max-w-4xl mx-auto rounded-3xl sm:rounded-[40px] bg-cream-light/85 backdrop-blur-md border border-gold-base/45 p-6 sm:p-12 text-center shadow-[0_20px_50px_rgba(59,38,29,0.09)] space-y-4 sm:space-y-6">
             
-            <!-- Custom SVG Monogram Seal -->
-            <div class="w-16 h-16 mx-auto rounded-full bg-bordeaux-base border border-gold-base/75 flex items-center justify-center shadow-md">
-                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="32" cy="32" r="28" stroke="#D9BE8F" stroke-width="1.2" stroke-dasharray="2 2"/>
-                    <path d="M18 44C14 38 14 27 19 20" stroke="#D9BE8F" stroke-width="1.1" stroke-linecap="round"/>
-                    <path d="M46 20C50 26 50 37 45 44" stroke="#D9BE8F" stroke-width="1.1" stroke-linecap="round"/>
-                    <text x="32" y="38" text-anchor="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="23" letter-spacing="0.5">L’I</text>
+            <!-- Small L'I SVG Monogram Seal -->
+            <div class="w-12 h-12 sm:w-16 sm:h-16 mx-auto rounded-full bg-bordeaux-base border border-gold-base/75 flex items-center justify-center shadow-md animate-logo-pulse">
+                <svg class="w-8 h-8 sm:w-11 sm:h-11" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="32" cy="32" r="28" stroke="#DFC597" stroke-width="1.2" stroke-dasharray="2 2"/>
+                    <path d="M17 43C13.5 37 13.5 27 18.5 20" stroke="#DFC597" stroke-width="1.1" stroke-linecap="round"/>
+                    <path d="M47 21C50.5 27 50.5 37 45.5 44" stroke="#DFC597" stroke-width="1.1" stroke-linecap="round"/>
+                    <text x="32" y="38" text-anchor="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="22" letter-spacing="0.5">L’I</text>
                 </svg>
             </div>
 
-            <!-- Main Large Editorial Serif Heading: Մեր մասին -->
-            <h2 class="font-serifHy text-3xl sm:text-4xl lg:text-[44px] font-semibold text-espresso-deep leading-tight">
+            <!-- Main Large Title: Մեր մասին -->
+            <h2 class="font-serifHy text-2xl sm:text-4xl lg:text-[42px] font-semibold text-espresso-deep leading-tight">
                 Մեր մասին
             </h2>
 
-            <div class="w-16 h-[1px] bg-gold-base mx-auto"></div>
+            <div class="w-14 h-[1px] bg-gold-base mx-auto"></div>
 
-            <!-- Exact Requested About Us Copy -->
-            <div class="space-y-4 text-sm sm:text-base text-espresso-deep/90 leading-relaxed max-w-2xl mx-auto">
+            <!-- Exact Requested Copy -->
+            <div class="space-y-3 text-xs sm:text-base text-espresso-deep/90 leading-relaxed max-w-2xl mx-auto">
                 <p>
                     L’Invitation-ը թվային հրավիրատոմսերի ստեղծման հարթակ է, որտեղ դասական հրավիրատոմսերի նրբագեղությունը համադրվում է ժամանակակից թվային լուծումների հետ։
                 </p>
@@ -770,111 +1065,123 @@
                 </p>
             </div>
 
-            <!-- Direct Messenger & Instagram Contact Buttons -->
-            <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+            <!-- Direct Contact Links -->
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                 <a href="https://t.me/+37493230141" target="_blank" rel="noopener noreferrer"
-                   class="px-5 py-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wider shadow-md transition">
+                   class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-[11px] sm:text-xs font-medium tracking-wider shadow-sm transition">
                     Telegram
                 </a>
                 <a href="https://wa.me/37493230141" target="_blank" rel="noopener noreferrer"
-                   class="px-5 py-3 rounded-full bg-espresso-deep hover:bg-espresso-base text-cream-light text-xs font-medium tracking-wider shadow-md transition">
+                   class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-espresso-deep hover:bg-espresso-base text-cream-light text-[11px] sm:text-xs font-medium tracking-wider shadow-sm transition">
                     WhatsApp
                 </a>
                 <a href="viber://chat?number=%2B37493230141"
-                   class="px-5 py-3 rounded-full bg-cream-warm hover:bg-cream-silk text-espresso-deep border border-espresso-deep/20 text-xs font-medium tracking-wider transition">
+                   class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full bg-cream-warm hover:bg-cream-silk text-espresso-deep border border-espresso-deep/20 text-[11px] sm:text-xs font-medium tracking-wider transition">
                     Viber
                 </a>
                 <a href="https://www.instagram.com/linvitation.am?fqnt=MW9rYjZ6ejRmOG96dQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer"
-                   class="px-5 py-3 rounded-full border border-bordeaux-base/40 text-bordeaux-base hover:bg-bordeaux-base/10 text-xs font-semibold tracking-wider transition">
+                   class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full border border-bordeaux-base/40 text-bordeaux-base hover:bg-bordeaux-base/10 text-[11px] sm:text-xs font-semibold tracking-wider transition">
                     Instagram • @linvitation.am
                 </a>
             </div>
+
+            <p class="text-[11px] sm:text-xs text-espresso-light">
+                Հեռախոս՝ <a href="tel:+37493230141" class="font-semibold text-bordeaux-base hover:underline whitespace-nowrap">+374 93 230 141</a>
+            </p>
         </div>
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 8. DARK BROWN FOOTER MENU (#241610)                                       -->
+    <!-- 9. DARK CHOCOLATE BROWN FOOTER (#2B1A13) — SINGLE-ROW MOBILE NAVIGATION     -->
     <!-- ========================================================================= -->
-    <footer class="bg-espresso-darkest text-cream-warm/85 py-14 px-5 sm:px-8 border-t border-gold-base/30">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+    <footer class="bg-[#2B1A13] text-cream-warm/85 py-8 sm:py-12 px-3 sm:px-8 border-t border-gold-base/30">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-8">
             
             <!-- Brand Custom Logo -->
-            <a href="#" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-bordeaux-base border border-gold-base/60 flex items-center justify-center">
-                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="32" cy="32" r="28" stroke="#D9BE8F" stroke-width="1.2" stroke-dasharray="2 2"/>
-                        <text x="32" y="38" text-anchor="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="23">L’I</text>
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-bordeaux-base border border-gold-base/60 flex items-center justify-center">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" stroke="#DFC597" stroke-width="1.2" stroke-dasharray="2 2"/>
+                        <text x="32" y="38" text-anchor="middle" fill="#FAF7F2" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="22">L’I</text>
                     </svg>
                 </div>
                 <div>
-                    <p class="font-serifDisplay text-lg tracking-[0.2em] uppercase text-cream-light leading-none">L’Invitation</p>
-                    <p class="text-[9px] tracking-[0.24em] uppercase text-gold-light/80 mt-1">Digital Invitations</p>
+                    <p class="font-serifDisplay text-base sm:text-lg tracking-[0.2em] uppercase text-cream-light leading-none">L’Invitation</p>
+                    <p class="text-[8px] sm:text-[9px] tracking-[0.22em] uppercase text-gold-light/80 mt-0.5">Digital Invitations</p>
                 </div>
             </a>
 
-            <!-- Footer Navigation Menu -->
-            <nav class="flex flex-wrap items-center justify-center gap-6 sm:gap-8 text-xs uppercase tracking-[0.18em] text-cream-warm/80">
+            <!-- Footer Navigation Menu: Compact Single-Line on Mobile -->
+            <nav aria-label="Footer մենյու"
+                 class="w-full md:w-auto flex items-center justify-center gap-3 sm:gap-7 text-[10px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.16em] text-cream-warm/85 whitespace-nowrap">
                 <a href="#collection" class="hover:text-gold-light transition">Հավաքածու</a>
                 <a href="#how-it-works" class="hover:text-gold-light transition">Ինչպես պատվիրել</a>
                 <a href="#bespoke" class="hover:text-gold-light transition">Անհատական</a>
                 <a href="#about" class="hover:text-gold-light transition">Մեր մասին</a>
-                <a href="https://www.instagram.com/linvitation.am?fqnt=MW9rYjZ6ejRmOG96dQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-gold-light hover:underline">
-                    Instagram
-                </a>
             </nav>
 
-            <!-- Phone & Copyright -->
-            <div class="text-center md:text-right space-y-1">
-                <p class="text-xs text-gold-light font-medium">+374 93 230 141</p>
-                <p class="text-[11px] text-cream-warm/55">© 2026 L’Invitation. Բոլոր իրավունքները պաշտպանված են։</p>
+            <!-- Phone, Social Links & Copyright -->
+            <div class="flex flex-col sm:flex-row md:flex-col items-center md:items-end gap-1.5 text-center md:text-right">
+                <div class="flex items-center gap-3 text-[11px] sm:text-xs">
+                    <a href="tel:+37493230141" class="text-gold-light font-medium hover:underline whitespace-nowrap">+374 93 230 141</a>
+                    <span class="text-cream-warm/30">•</span>
+                    <a href="https://www.instagram.com/linvitation.am?fqnt=MW9rYjZ6ejRmOG96dQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="text-gold-light hover:underline">
+                        Instagram
+                    </a>
+                    <span class="text-cream-warm/30">•</span>
+                    <a href="https://t.me/+37493230141" target="_blank" rel="noopener noreferrer" class="text-gold-light hover:underline">
+                        Telegram
+                    </a>
+                </div>
+                <p class="text-[10px] sm:text-[11px] text-cream-warm/55">© 2026 L’Invitation. Բոլոր իրավունքները պաշտպանված են։</p>
             </div>
         </div>
     </footer>
 
     <!-- ========================================================================= -->
-    <!-- 9. PHONE-SIZED LIVE PREVIEW MODAL                                         -->
+    <!-- 10. PHONE-FRAMED LIVE PREVIEW MODAL                                       -->
     <!-- ========================================================================= -->
     <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-espresso-darkest/85 backdrop-blur-md">
-        <div class="relative w-full max-w-md rounded-[38px] bg-cream-light border border-gold-base/60 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div class="relative w-full max-w-md rounded-[34px] bg-cream-light border border-gold-base/60 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             
             <!-- Modal Header -->
-            <div class="px-5 py-4 bg-bordeaux-base text-cream-light flex items-center justify-between gap-3">
+            <div class="px-5 py-3.5 bg-bordeaux-base text-cream-light flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <span id="modal-price" class="text-[10px] uppercase tracking-[0.24em] text-gold-light font-semibold block">6,900 դրամ</span>
+                    <span id="modal-price" class="text-[10px] uppercase tracking-[0.22em] text-gold-light font-semibold block">6,900 դրամ</span>
                     <h3 id="modal-title" class="font-serifDisplay text-xl font-semibold truncate">Velvet Minimal</h3>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <a id="modal-external-url" href="#" target="_blank" rel="noopener noreferrer"
-                       class="px-3.5 py-2 rounded-full bg-gold-base text-espresso-darkest text-[11px] font-semibold hover:brightness-105 transition flex items-center gap-1">
+                       class="px-3 py-1.5 rounded-full bg-gold-base text-espresso-darkest text-[11px] font-semibold hover:brightness-105 transition flex items-center gap-1">
                         <span>Նոր պատուհանով</span>
                         <span>↗</span>
                     </a>
                     <button type="button" onclick="closePreviewModal()" aria-label="Փակել"
-                            class="w-9 h-9 rounded-full bg-black/25 flex items-center justify-center text-cream-light hover:bg-black/45 transition">
+                            class="w-8 h-8 rounded-full bg-black/25 flex items-center justify-center text-cream-light hover:bg-black/45 transition">
                         ✕
                     </button>
                 </div>
             </div>
 
             <!-- Live Iframe Screen -->
-            <div class="relative flex-1 bg-cream-base min-h-[450px] sm:min-h-[520px] overflow-hidden">
+            <div class="relative flex-1 bg-cream-base min-h-[430px] sm:min-h-[510px] overflow-hidden">
                 <div id="iframe-loading" class="absolute inset-0 flex flex-col items-center justify-center text-espresso-light text-xs gap-2.5 pointer-events-none">
                     <span class="w-7 h-7 rounded-full border-2 border-bordeaux-base border-t-transparent animate-spin"></span>
                     <span>Բեռնվում է հրավիրատոմսի կենդանի օրինակը...</span>
                 </div>
                 <iframe id="modal-iframe" src="about:blank" title="Հրավիրատոմսի նախադիտում"
                         onload="document.getElementById('iframe-loading').style.display='none'"
-                        class="w-full h-[450px] sm:h-[520px] border-0 relative z-10 bg-white"></iframe>
+                        class="w-full h-[430px] sm:h-[510px] border-0 relative z-10 bg-white"></iframe>
             </div>
 
             <!-- Modal Footer Action -->
-            <div class="p-4 bg-cream-light border-t border-espresso-deep/10 flex items-center gap-3">
+            <div class="p-3.5 bg-cream-light border-t border-espresso-deep/10 flex items-center gap-2.5">
                 <button type="button" onclick="orderFromPreviewModal()"
-                        class="flex-1 py-3.5 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wider shadow-md transition">
+                        class="shimmer-btn flex-1 py-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wider shadow-md transition">
                     Ընտրել և պատվիրել ✦
                 </button>
                 <button type="button" onclick="closePreviewModal()"
-                        class="px-5 py-3.5 rounded-full border border-espresso-deep/20 text-xs text-espresso-deep hover:bg-cream-warm transition">
+                        class="px-4 py-3 rounded-full border border-espresso-deep/20 text-xs text-espresso-deep hover:bg-cream-warm transition">
                     Փակել
                 </button>
             </div>
@@ -882,66 +1189,66 @@
     </div>
 
     <!-- ========================================================================= -->
-    <!-- 10. QUICK ORDER MODAL (SENDS TO +374 93 230 141 VIA TELEGRAM/WA/VIBER)     -->
+    <!-- 11. READY-MADE ORDER MODAL (TELEGRAM / WHATSAPP / VIBER +374 93 230 141)  -->
     <!-- ========================================================================= -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso-darkest/80 backdrop-blur-md">
-        <div class="relative w-full max-w-md rounded-[34px] bg-cream-light border border-gold-base/60 shadow-2xl overflow-hidden">
-            <div class="px-6 py-5 bg-espresso-deep text-cream-light flex items-center justify-between">
+        <div class="relative w-full max-w-md rounded-[30px] bg-cream-light border border-gold-base/60 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-espresso-deep text-cream-light flex items-center justify-between">
                 <div>
-                    <span class="text-[10px] uppercase tracking-[0.24em] text-gold-light">L’Invitation • Պատվեր</span>
-                    <h3 class="font-serifHy text-xl font-semibold mt-0.5">Պատվիրել հրավիրատոմս</h3>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-gold-light">L’Invitation • Պատվեր</span>
+                    <h3 class="font-serifHy text-lg sm:text-xl font-semibold mt-0.5">Պատվիրել հրավիրատոմս</h3>
                 </div>
                 <button type="button" onclick="closeOrderModal()" aria-label="Փակել"
-                        class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-cream-light hover:bg-white/20 transition">
+                        class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-cream-light hover:bg-white/20 transition">
                     ✕
                 </button>
             </div>
 
-            <form onsubmit="submitQuickOrder(event)" class="p-6 space-y-4">
+            <form onsubmit="submitQuickOrder(event)" class="p-5 space-y-3.5">
                 <div>
-                    <label for="quick-order-template" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
+                    <label for="quick-order-template" class="block text-[10px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
                         Ընտրված տարբերակը
                     </label>
                     <input id="quick-order-template" type="text" readonly
-                           class="w-full px-4 py-3 rounded-xl bg-cream-warm/75 border border-espresso-deep/15 text-espresso-deep font-semibold text-xs">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-warm/75 border border-espresso-deep/15 text-espresso-deep font-semibold text-xs">
                 </div>
 
                 <div>
-                    <label for="quick-order-name" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
+                    <label for="quick-order-name" class="block text-[10px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
                         Ձեր անունը *
                     </label>
                     <input id="quick-order-name" type="text" required placeholder="Օր․՝ Աննա Սարգսյան"
-                           class="w-full px-4 py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
                 </div>
 
                 <div>
-                    <label for="quick-order-date" class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
+                    <label for="quick-order-date" class="block text-[10px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
                         Միջոցառման ամսաթիվը
                     </label>
                     <input id="quick-order-date" type="date"
-                           class="w-full px-4 py-3 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-cream-base border border-espresso-deep/20 text-espresso-deep text-sm focus:outline-none focus:border-bordeaux-base">
                 </div>
 
                 <div>
-                    <label class="block text-[11px] uppercase tracking-wider text-espresso-light font-semibold mb-1.5">
-                        Ուղարկել հաղորդագրությունը (+374 93 230 141)՝
+                    <label class="block text-[10px] uppercase tracking-wider text-espresso-light font-semibold mb-1">
+                        Ուղարկել հաղորդագրությունը (<span class="whitespace-nowrap">+374 93 230 141</span>)՝
                     </label>
                     <div class="grid grid-cols-3 gap-2">
                         <label class="cursor-pointer">
                             <input type="radio" name="quick-messenger" value="telegram" checked class="peer hidden">
-                            <div class="py-2.5 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
+                            <div class="py-2 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
                                 Telegram
                             </div>
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="quick-messenger" value="whatsapp" class="peer hidden">
-                            <div class="py-2.5 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
+                            <div class="py-2 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
                                 WhatsApp
                             </div>
                         </label>
                         <label class="cursor-pointer">
                             <input type="radio" name="quick-messenger" value="viber" class="peer hidden">
-                            <div class="py-2.5 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
+                            <div class="py-2 px-2 rounded-xl border border-espresso-deep/20 bg-cream-base peer-checked:bg-bordeaux-base peer-checked:text-cream-light peer-checked:border-bordeaux-base text-center text-xs font-medium transition">
                                 Viber
                             </div>
                         </label>
@@ -949,50 +1256,32 @@
                 </div>
 
                 <button type="submit"
-                        class="w-full py-3.5 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wider shadow-md transition">
+                        class="shimmer-btn w-full py-3 rounded-full bg-bordeaux-base hover:bg-bordeaux-light text-cream-light text-xs font-medium tracking-wider shadow-md transition">
                     Ուղարկել պատվերը ✦
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- Custom Non-Blocking Toast Notification -->
-    <div id="studio-toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-espresso-darkest text-cream-light px-5 py-4 border border-gold-base/50 shadow-2xl">
-        <div class="flex items-start gap-3">
-            <span class="text-gold-light text-lg">✦</span>
+    <!-- Non-Blocking Toast Notification -->
+    <div id="studio-toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 hidden max-w-sm rounded-2xl bg-espresso-darkest text-cream-light px-4 py-3.5 border border-gold-base/50 shadow-2xl">
+        <div class="flex items-start gap-2.5">
+            <span class="text-gold-light text-base">✦</span>
             <div>
-                <p class="font-serifDisplay text-base font-semibold text-gold-light">L’Invitation</p>
-                <p id="toast-message" class="text-xs text-cream-warm/90 mt-0.5 leading-relaxed"></p>
+                <p class="font-serifDisplay text-sm font-semibold text-gold-light">L’Invitation</p>
+                <p id="toast-message" class="text-[11px] text-cream-warm/90 mt-0.5 leading-relaxed"></p>
             </div>
         </div>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- INTERACTIVE JAVASCRIPT LOGIC                                              -->
+    <!-- INTERACTIVE JAVASCRIPT LOGIC & ANIMATION OBSERVERS                        -->
     <!-- ========================================================================= -->
     <script>
         const STUDIO_PHONE_RAW = '37493230141';
         const STUDIO_PHONE_PLUS = '+37493230141';
 
-        // 1. Mobile Navigation Toggle
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            const openIcon = document.getElementById('menu-icon-open');
-            const closeIcon = document.getElementById('menu-icon-close');
-            const isHidden = menu.classList.contains('hidden');
-
-            if (isHidden) {
-                menu.classList.remove('hidden');
-                openIcon.classList.add('hidden');
-                closeIcon.classList.remove('hidden');
-            } else {
-                menu.classList.add('hidden');
-                openIcon.classList.remove('hidden');
-                closeIcon.classList.add('hidden');
-            }
-        }
-
-        // 2. Toast Feedback
+        // 1. Toast Notification Helper
         function showToast(msg) {
             const toast = document.getElementById('studio-toast');
             document.getElementById('toast-message').textContent = msg;
@@ -1002,28 +1291,32 @@
             }, 4500);
         }
 
-        // 3. Category Filtering (Including Baptism Empty State)
+        // 2. Category Filtering with Smooth Re-Stagger & Baptism Empty State
         function filterTemplates(category, clickedBtn) {
             document.querySelectorAll('.filter-pill').forEach(btn => {
-                btn.className = 'filter-pill px-5 py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-xs font-medium tracking-wider transition-all';
+                btn.className = 'filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-cream-light hover:bg-cream-warm text-espresso-deep border border-espresso-deep/15 text-[11px] sm:text-xs font-medium tracking-wider transition-all duration-300';
             });
-            clickedBtn.className = 'filter-pill px-5 py-2.5 rounded-full bg-bordeaux-base text-cream-light text-xs font-medium tracking-wider shadow-sm transition-all';
+            clickedBtn.className = 'filter-pill shrink-0 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full bg-bordeaux-base text-cream-light text-[11px] sm:text-xs font-medium tracking-wider shadow-sm transition-all duration-300';
 
             const grid = document.getElementById('templates-grid');
             const emptyState = document.getElementById('empty-category-state');
-            let visibleCount = 0;
+            let visibleIndex = 0;
 
             document.querySelectorAll('.template-card').forEach(card => {
                 const cardCategory = card.getAttribute('data-category');
                 if (category === 'all' || cardCategory === category) {
-                    card.classList.remove('hidden');
-                    visibleCount++;
+                    card.classList.remove('hidden', 'card-revealed');
+                    const delay = visibleIndex * 90;
+                    setTimeout(() => {
+                        card.classList.add('card-revealed');
+                    }, delay + 30);
+                    visibleIndex++;
                 } else {
                     card.classList.add('hidden');
                 }
             });
 
-            if (visibleCount === 0) {
+            if (visibleIndex === 0) {
                 grid.classList.add('hidden');
                 emptyState.classList.remove('hidden');
             } else {
@@ -1032,7 +1325,7 @@
             }
         }
 
-        // 4. Live Preview Modal
+        // 3. Live Preview Modal
         let activePreviewLabel = '';
 
         function openPreviewModal(title, price, url) {
@@ -1064,7 +1357,7 @@
             openOrderModal(label);
         }
 
-        // 5. Quick Order Modal & Messenger Redirect (+374 93 230 141)
+        // 4. Ready-Made Order Modal & Messenger Redirect (+374 93 230 141)
         function openOrderModal(templateLabel) {
             document.getElementById('quick-order-template').value = templateLabel;
             const modal = document.getElementById('order-modal');
@@ -1105,17 +1398,17 @@
             const message = `Բարև Ձեզ, L’Invitation։\nՑանկանում եմ պատվիրել հրավիրատոմս՝\n• Տարբերակ՝ ${template}\n• Անուն՝ ${name}\n• Ամսաթիվ՝ ${eventDate}`;
 
             closeOrderModal();
-            showToast('Ձեր պատվերի հաղորդագրությունը պատրաստ է և բացվում է ընտրված հավելվածում։');
+            showToast('Ձեր պատվերի հաղորդագրությունը բացվում է ընտրված հավելվածում։');
             openMessengerWithText(platform, message);
         }
 
-        // 6. Custom Bespoke Request Form
+        // 5. Custom Bespoke Request Form
         function updateAttachedFileName(input) {
             const label = document.getElementById('file-label-text');
             if (input.files && input.files.length > 0) {
-                label.textContent = `Կցված ֆայլ՝ ${input.files[0].name}`;
+                label.textContent = `Կցված՝ ${input.files[0].name}`;
             } else {
-                label.textContent = 'Ընտրել ֆայլ (նկար, PDF կամ հղում)...';
+                label.textContent = 'Ընտրել ֆայլ / նկար...';
             }
         }
 
@@ -1123,21 +1416,22 @@
             event.preventDefault();
             const name = document.getElementById('bespoke-name').value.trim();
             const eventType = document.getElementById('bespoke-event').value;
-            const style = document.getElementById('bespoke-style').value.trim();
-            const colors = document.getElementById('bespoke-colors').value.trim();
+            const style = document.getElementById('bespoke-style').value;
+            const colors = document.getElementById('bespoke-colors').value;
+            const notes = document.getElementById('bespoke-notes').value.trim() || 'Չկա';
             const fileInput = document.getElementById('bespoke-file');
             const fileInfo = (fileInput.files && fileInput.files.length > 0)
-                ? `Այո (${fileInput.files[0].name} — կուղարկեմ զրույցում)`
+                ? `Այո (${fileInput.files[0].name})`
                 : 'Ոչ';
             const platform = document.querySelector('input[name="bespoke-messenger"]:checked').value;
 
-            const message = `Բարև Ձեզ, L’Invitation։\nՑանկանում եմ պատվիրել ԱՆՀԱՏԱԿԱՆ դիզայն՝\n• Անուն՝ ${name}\n• Միջոցառում՝ ${eventType}\n• Նախընտրած ոճ՝ ${style}\n• Գունային գամմա՝ ${colors}\n• Կցված ֆայլ՝ ${fileInfo}`;
+            const message = `Բարև Ձեզ, L’Invitation։\nՑանկանում եմ պատվիրել ԱՆՀԱՏԱԿԱՆ դիզայն՝\n• Անուն՝ ${name}\n• Միջոցառում՝ ${eventType}\n• Նախընտրած ոճ՝ ${style}\n• Գունային գամմա՝ ${colors}\n• Կցված ֆայլ՝ ${fileInfo}\n• Նշումներ՝ ${notes}`;
 
             showToast('Անհատական դիզայնի հայտը բացվում է +374 93 230 141 համարին ուղարկելու համար։');
             openMessengerWithText(platform, message);
         }
 
-        // 7. Close Modals on Escape Key or Backdrop Click
+        // 6. Close Modals on Escape Key or Backdrop Click
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closePreviewModal();
@@ -1153,20 +1447,41 @@
             if (e.target === this) closeOrderModal();
         });
 
-        // 8. Scroll Reveal Animation Observer
+        // 7. Scroll-Triggered Staggered Reveal & Subtle About Parallax
         document.addEventListener('DOMContentLoaded', () => {
-            const observer = new IntersectionObserver((entries) => {
+            const sectionObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
+
+                        // Stagger child cards if present
+                        const cards = entry.target.querySelectorAll('.stagger-card');
+                        cards.forEach((card, idx) => {
+                            setTimeout(() => {
+                                card.classList.add('card-revealed');
+                            }, idx * 110);
+                        });
+
+                        sectionObserver.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.1 });
+            }, { threshold: 0.08 });
 
             document.querySelectorAll('.reveal-section').forEach(section => {
-                observer.observe(section);
+                sectionObserver.observe(section);
             });
+
+            // Subtle scroll parallax for About Us translucent gallery background
+            const aboutSection = document.getElementById('about');
+            const aboutBg = document.getElementById('about-parallax-bg');
+            window.addEventListener('scroll', () => {
+                if (!aboutSection || !aboutBg) return;
+                const rect = aboutSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    const offset = (rect.top / window.innerHeight) * 28;
+                    aboutBg.style.transform = `translateY(${offset}px)`;
+                }
+            }, { passive: true });
         });
     </script>
 </body>
